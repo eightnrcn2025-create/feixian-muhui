@@ -80,7 +80,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script><script>
 const $=x=>document.getElementById(x), host=$('stage'),PI=Math.PI,clamp=(x,m,M)=>Math.min(M,Math.max(m,x)),smooth=x=>(x=clamp(x,0,1),x*x*(3-2*x));
 const geometrySpec=[["waist", 167866, 296064], ["steel", 2004, 3900], ["skin", 243621, 486832], ["skirt", 48510, 96000], ["knit", 417882, 831488], ["rose", 116164, 231424], ["trim", 66608, 132600], ["swim", 288314, 572336]];
-const catalog={"contact":["m01-724e99339bc1.bin",1253646,"724e99339bc1d45337f1b90777c9caa26975064a92f6ab4e62f53268eacbea98"],"twill":["m02-38131850fd56.bin",8582335,"38131850fd5603d7c2ba73e2a504327de4913e78f6e2e3cf850f615160bd90ea"],"loops":["m03-b9ce254331db.bin",2198377,"b9ce254331db10aed465e55e7e88878952a406134fb2ec2e85c1690844076adb"],"grain":["m04-eb40156bf6f2.bin",1917110,"eb40156bf6f258b2898eff4bf8cd56832cd72b28cb2c5e1c0a3caae8b50ef97b"],"ribbon":["m05-d8eabbd7b1f5.bin",972847,"d8eabbd7b1f515606c767bc419441fda21ccc1dc781c5d6fd77232482b90e0f0"],"waist":["m06-c13a87d4cf32.bin",8924480,"c13a87d4cf329a201167ec5e0941e28c25750d383d84887b3fb283ccb4c63be6"],"steel":["m07-21a7420eb13e.bin",110928,"21a7420eb13e47871f5d2c4156915911ab017fac2612abe5d37085f04aef42e9"],"skin":["m08-27988e6632bd.bin",13637856,"27988e6632bd7f2e4cbbe817da96c99cb07de5e411e77400482bb904a3cd102e"],"skirt":["m09-3033c9291a0b.bin",2704320,"3033c9291a0b48caf90d76c9907456ffa9ef0d5e05b21e1adc142dc8cb93ed39"],"knit":["m10-cd1701d1c6b0.bin",23350080,"cd1701d1c6b0dcb33c6a8caaaf398715d0927c868267fda10ceee751aabcd890"],"rose":["m11-2296f6085145.bin",6494336,"2296f6085145936d2aad281c55ed3df05049e349aa6cfbc0ff1c4de0a13a6ea5"],"trim":["m12-d0077befeeb3.bin",3722656,"d0077befeeb398ce45df66f4636e9f7ae96944c72f56100d69cdaaee2dbf7577"],"swim":["m13-f1c48382bd0c.bin",16094080,"f1c48382bd0cf0eded3b0ea8459464f4c49e1da18994bfdb0b0948d0b1e72477"],"L0":["m14-503677058001.bin",7340032,"5036770580013572a0a7c7779616832aedda657ea0753c2513319c0faaf6bc89"],"L1":["m15-416c620462f4.bin",7340032,"416c620462f4cd3f26d8b8d4e14bd64edbdadb38038ba3ee81b9cb5a10ab1710"],"L2":["m16-cc92cfd5bf0a.bin",7340032,"cc92cfd5bf0a0a2f2888927028bf4b130868a3b6be0863acd9934bd3e63627f6"],"L3":["m17-1f5a51b9d0c4.bin",7340032,"1f5a51b9d0c422189cae4e42873f60c16d0ed53e5f9e672c5c2cd92251cf069c"],"L4":["m18-af4ee6c45792.bin",7340032,"af4ee6c457926a8a6826ffce0c255863313bb9838e25a0c8c679705ee0be5579"],"L5":["m19-0492c480f411.bin",7340032,"0492c480f411536c15c6c09f2f654a85c12c28b1a653d228cd5398e4d4f9df26"],"L6":["m20-fb923fcabdab.bin",7340032,"fb923fcabdab936aeeba1ad66d39a3edafa83bf18d19d0e1687698cb66efc9c6"],"L7":["m21-02a6e71f40f8.bin",7340032,"02a6e71f40f8a56d1305ecf981fb837c68caa327d69d7450486c59762cf534d1"],"A0":["m22-6b0539e306ca.bin",4194304,"6b0539e306cab53af78e287661d4feb83daa77f717cf7568323d63948a24f7b3"],"A1":["m23-ec713b17f504.bin",4194304,"ec713b17f5041782fc186c2f2511dc5d0446ddaa147dd1411cf2913a380be7d2"],"A2":["m24-3186f04040da.bin",4194304,"3186f04040da21dd3708887d0ca7cccc0646fab73c76dcae55fbe0556a6c6133"],"A3":["m25-35b2d4965c1b.bin",4194304,"35b2d4965c1b44f7b65a8d98eba7410d087d36fd6b99daccab0d6290d1f60f0b"],"A4":["m26-9875c588f3e2.bin",4194304,"9875c588f3e2ef2b6bf96777e7799ef87e400618a08c0720d2922898d1311b91"],"A5":["m27-c90b422d6b03.bin",4194304,"c90b422d6b031800e6734e9f7594fd13b1e7b984b470a8caa6cfbd0695347cc1"],"A6":["m28-7ba85f971e35.bin",4194304,"7ba85f971e351faf571a98767a4252909a0cca752519bc2b20dd795055a2bc8b"],"A7":["m29-0761d7c3041c.bin",4194304,"0761d7c3041c797735a08670b3454ff52ae53f42f852c102a900f72631446628"],"F0":["m30-a26558659d7e.bin",4915200,"a26558659d7ea4aff865f83391dbe496b5ab29c7802dfada058d19216046d6e2"],"F1":["m31-5403b8e5acef.bin",4915200,"5403b8e5aceff1f8e04464c0f84000bdb4825c727bb8599d9c1601442e7ee96e"],"F2":["m32-42438a607dcb.bin",4915200,"42438a607dcb5f34b615037a62dd1f6ee29c63ba6db308e3a58b2000895239b3"],"F3":["m33-31cf0943ee4d.bin",4915200,"31cf0943ee4d90eb959b5a00be0ed05917394bbbecb0af4651eb4f03586be4dc"],"F4":["m34-35b952a05732.bin",4915200,"35b952a05732061d1dea6f71b42c462719610f1def159736e0bb563e9a184854"],"F5":["m35-f4741cc5acb5.bin",4915200,"f4741cc5acb549643f5bed758bb70c1b6a00442152119e1f09b783013d09b8b7"],"F6":["m36-bc12869d03fe.bin",4915200,"bc12869d03feaed9bb0ff36d04398d503f902be6d8403ff3a90afae166ebfc6b"],"F7":["m37-f1062d2edd07.bin",4915200,"f1062d2edd078d54018b864e4a4fa9b3236ec7e1ce930214f703395ba5a7aa1e"]};
+const catalog={"contact":["m01-325acd369822.bin",1253646,"325acd3698224ccdacb64b664abe6df021d167036e5efabb8f8913ce012e1270"],"twill":["m02-38131850fd56.bin",8582335,"38131850fd5603d7c2ba73e2a504327de4913e78f6e2e3cf850f615160bd90ea"],"loops":["m03-b9ce254331db.bin",2198377,"b9ce254331db10aed465e55e7e88878952a406134fb2ec2e85c1690844076adb"],"grain":["m04-eb40156bf6f2.bin",1917110,"eb40156bf6f258b2898eff4bf8cd56832cd72b28cb2c5e1c0a3caae8b50ef97b"],"ribbon":["m05-d8eabbd7b1f5.bin",972847,"d8eabbd7b1f515606c767bc419441fda21ccc1dc781c5d6fd77232482b90e0f0"],"waist":["m06-c13a87d4cf32.bin",8924480,"c13a87d4cf329a201167ec5e0941e28c25750d383d84887b3fb283ccb4c63be6"],"steel":["m07-21a7420eb13e.bin",110928,"21a7420eb13e47871f5d2c4156915911ab017fac2612abe5d37085f04aef42e9"],"skin":["m08-d0521f523a9e.bin",13637856,"d0521f523a9e50b2dbd8318a48fdeec933a0c0963d89e631ff919c6216960f45"],"skirt":["m09-3033c9291a0b.bin",2704320,"3033c9291a0b48caf90d76c9907456ffa9ef0d5e05b21e1adc142dc8cb93ed39"],"knit":["m10-d5ac7ab9df36.bin",23350080,"d5ac7ab9df3653d1abcd7f8355cf02ad688667f1d4b08b426668370e41ce4d2c"],"rose":["m11-2eb3a9cb3bd3.bin",6494336,"2eb3a9cb3bd320256460e02f7c9b8ae52bb0d1059930864f3bce474b717019ff"],"trim":["m12-e11453afe8d9.bin",3722656,"e11453afe8d985c7fcc267ef8449955e6853b6d05e3848e6ef3d8ad0b5f540c3"],"swim":["m13-0c686b6c5e05.bin",16094080,"0c686b6c5e05410fff51efdb9b8548bc2a41fd801496b5fffc26ce8a33a90a1f"],"L0":["m14-f3c94cff218b.bin",7340032,"f3c94cff218b1e154cbbac03bc0875938468f1e28f8479fe28f6e4c44d9528a5"],"L1":["m15-37bc6f9c39fe.bin",7340032,"37bc6f9c39fe47e4cc99340615509aa01258063f2b751a0088dfa47eb133fe2a"],"L2":["m16-03635ad722f4.bin",7340032,"03635ad722f423a5c0b620691cd4ad459289710b1af8ac47cba351bed9922aa8"],"L3":["m17-1fcd0dad1459.bin",7340032,"1fcd0dad14590c065f4b77ffb67810d8a7be29701a751c8ecdd77518861b594d"],"L4":["m18-57e229f0e6b1.bin",7340032,"57e229f0e6b112a5e03b6530390e9dde8b7b2fdab7b9adc32161d0734a070a7e"],"L5":["m19-013a120a41b3.bin",7340032,"013a120a41b3f857546a6ffda10fd5d04acd6803780504dd64bca17f1fdd9414"],"L6":["m20-31e2f2480be7.bin",7340032,"31e2f2480be72f253f65f444702317e9bd502f1a846c22e9377dc7044f2a5da0"],"L7":["m21-d444230d4cc1.bin",7340032,"d444230d4cc1ef9cddcbc83497c676a8f0e9e33652b27292200d210800d6cf6a"],"A0":["m22-b818cae9d883.bin",4194304,"b818cae9d88327646af54a3ef7e46c209cf0993cde0be2076fe33860175b9e80"],"A1":["m23-6c4652652b15.bin",4194304,"6c4652652b15c1801d0660b4a8b3973f0ee7466f0bc694981f94053fd2134242"],"A2":["m24-c01fd745a465.bin",4194304,"c01fd745a465769c52e9a6aa9354c15416f87c221957d5d44c5bca6f633f5da6"],"A3":["m25-c73ea2ee6525.bin",4194304,"c73ea2ee6525c5ca0df1e83f8afa8cabd97d07ec60ff14ef4066248000a7220a"],"A4":["m26-55764ac6733f.bin",4194304,"55764ac6733f0f371887b4b5bd0b1223d4c0afc258b1eb69a278a3db053b1600"],"A5":["m27-d32adb5b42c3.bin",4194304,"d32adb5b42c32c39a964e47a65172a91d44eb0fd240dec7952792e7b984a92eb"],"A6":["m28-9422325389fa.bin",4194304,"9422325389faf6bc5db199f8ffdb8b0494ae5a76db92cdd7742082f18bc29729"],"A7":["m29-75ae1248ac67.bin",4194304,"75ae1248ac67e265d26d3b134d4f42bc9bfd1463f7ed48174f75571f808cf70f"],"F0":["m30-50b021652676.bin",4915200,"50b0216526764e8767e0215c3c37333115fde251f49ec877b960e481afd20540"],"F1":["m31-6163fb77e4ee.bin",4915200,"6163fb77e4eecb6dc8a11092473e9008573c23e0c46b322037d04e5791052a7d"],"F2":["m32-52a062e3ab34.bin",4915200,"52a062e3ab3489feaccaf0913ea5e06f652df53cf9092501bf47554179f8335f"],"F3":["m33-ec2bb36df479.bin",4915200,"ec2bb36df479995e55357daa9d4b86d5495c09c84348f14404b35eb982a09beb"],"F4":["m34-be3e99c99eec.bin",4915200,"be3e99c99eecb54eef07e6a877562cbeb5e98f1e7ad065882b4b0dc5b5bb1340"],"F5":["m35-1962d432801b.bin",4915200,"1962d432801bde071827ebb4c457f3d101ccad0b4b9b15c2580f78cd7b6b7a7d"],"F6":["m36-2bcf09e99172.bin",4915200,"2bcf09e991721197da5080dd8568480f525711bac8f90c22e2585ce9ec651fc9"],"F7":["m37-20ae34701c9c.bin",4915200,"20ae34701c9c48304aa5050cc99e65a480b37c313e492a29087fa7a8b44d1669"]};
 const statusNode=$('status');
 const meter=$('meter'),caption=$('phase'),amount=$('amount'),retryLoad=$('resume');
 const totalBytes=Object.values(catalog).reduce((s,v)=>s+v[1],0);
@@ -163,6 +163,22 @@ function failed(err){
  console.error(err);
  caption.textContent=err?.message?.includes('WebGL')?'此浏览器无法启动 3D，请使用 Safari 或 Chrome。':'资源加载中断，重试时会复用已缓存的文件。';
  retryLoad.hidden=false;
+}
+// Evict only obsolete files from this game's cache after the new scene has started.
+async function retireReplacedAssets(){
+ try{
+  const cache=await storage;
+  if(!cache||!canCache||loadedCount!==loadOrder.length)return;
+  const keys=await cache.keys();
+  if(keys.length<=loadOrder.length)return;
+  const prefix=new URL('./',document.baseURI).href;
+  const keep=new Set(Object.values(catalog).map(x=>new URL(x[0],document.baseURI).href));
+  const present=new Set(keys.map(q=>q.url));
+  if(Array.from(keep).some(url=>!present.has(url)))return;
+  for(const q of keys){
+   if(q.url.startsWith(prefix)&&!keep.has(q.url)&&/^m(?:0[1-9]|[12][0-9]|3[0-7])-[0-9a-f]{12}[.]bin$/.test(q.url.slice(prefix.length)))await cache.delete(q);
+  }
+ }catch{}
 }
 const pause=()=>new Promise(r=>setTimeout(r,0));
 async function start(){
@@ -313,7 +329,12 @@ void lightField(sampler2D st,vec2 axis,vec3 point,vec3 n) {
     vec4 val=texture2D(st,uv);
     float err=abs(val.w*63.75-32.-dot(point,back));
     float confidence=(1.-smoothstep(.185,.494,err))*smoothstep(.024,.36,facing);
+    #ifdef KNIT
+    confidence=(1.-smoothstep(.189,.508,err))*smoothstep(.294,.665,facing);
+    float gain=exp((cosine-1.)*5.74);
+    #else
     float gain=exp((cosine-1.)*6.76);
+    #endif
     float w=(gain+.0004)*confidence;
     total+=w;exposed+=w*val.rgb;
     strongest=max(strongest,confidence);
@@ -475,7 +496,10 @@ c=vec3(.092,.081,.094);shine=.068;l*=.77+.032*cos(p.x*28.15);
 vec3 res=c*l+vec3(.92,.92,1.)*shine*(.83*spec+.48*f+.79*pow(rim,5.));
 
 float weight=smoothstep(.00009,.012,total)*smoothstep(.045,.55,strongest);
-vec3 lit=exposed/max(total,.000001);
+#ifdef KNIT
+ weight=smoothstep(.012,.157,total)*smoothstep(.103,.655,strongest);
+ #endif
+ vec3 lit=exposed/max(total,.000001);
 #ifdef SKIRT
  vec3 nn=normalize(wn);
  vec3 keyDir=normalize(vec3(-.74,.42,.66));
@@ -573,7 +597,9 @@ res=mix(res,lit,weight);
  gauze+=vec3(.022,.02,.018)*pow(shaft,8.)*(.45+.55*directional)*knitting;
  float fadeTop=smoothstep(-3.3,-.68,p.y);
  gauze*=shadowK*(1.-.109*fadeTop);
- float retain=.365+.595*(1.-weight);
+ float edgeLight=smoothstep(.135,.594,front);
+ float retain=.34+.634*(1.-weight*edgeLight);
+ retain=mix(.973,retain,smoothstep(.042,.31,front));
  res=mix(res,gauze,thin*retain);
  res+=thin*(vec3(1.,.989,.962)*softness*.75);
  res*=1.+thin*(.055*clearRib*sin(6.2831853*rib)+.067*(detail.g-.42));
@@ -582,8 +608,14 @@ res=mix(res,lit,weight);
  float ankle=smoothstep(.588,.718,tc.y);
  if(ankle>.00001){
    vec3 nn=normalize(wn);
+   // At the last few rings the texture coordinates contract to a point.
+   // Use an elliptical, continuously lit toe cap rather than a radial highlight.
+   float cap=smoothstep(.971,.996,tc.y);
+   vec2 tip=vec2(p.x-(p.x>0.?3.36:-4.236),p.y+(p.x>0.?55.493:55.471));
+   vec3 endN=normalize(vec3(.51*tip.x+.15*sign(p.x),.826*tip.y+.086,1.));
+   nn=normalize(mix(nn,endN,.986*cap));
    float mu=clamp(dot(nn,look),0.,1.);
-   float toe=smoothstep(.825,.931,tc.y);
+   float toe=smoothstep(.847,.96,tc.y);
    float pad=fit.r, trough=fit.g, ridge=fit.b-.5;
    float h=p.y+56.965;
    vec2 fp=vec2(abs(p.x)-(p.x>0.?3.13:4.15),p.z-(p.x>0.?1.32:-4.05));
@@ -592,33 +624,45 @@ res=mix(res,lit,weight);
    float bounce=max(dot(nn,normalize(vec3(.79,.37,-.36))),0.);
    float sky=clamp(.53+.47*nn.y,.0,1.);
    float floorFade=smoothstep(.02,1.88,h);
-   float midfoot=smoothstep(-.2,4.,fp.y)*(1.-smoothstep(9.7,13.3,fp.y));
-   float depth=(.69+.31*floorFade)*(1.-.058*trough);
+   float midfoot=smoothstep(-.2,4.8,fp.y)*(1.-smoothstep(10.7,15.35,fp.y));
+   float depth=(.706+.294*floorFade)*(1.-.047*trough);
    float scattered=.391+.276*sky+.378*directional+.198*bounce;
    float micro=fleck((fp+vec2(h,-.61*h))*1.82)-.5;
    float tint=fleck((fp+vec2(-.2*h,.53*h))*.52)-.5;
    float transmission=exp(-.615/(.22+.78*mu))/.5406;
-   transmission*=clamp(.86+.162*(pad-.45)+.036*ridge-.054*trough-.145*toe+.074*midfoot,.12,1.);
+   transmission*=clamp(.865+.149*(pad-.46)+.035*ridge-.048*trough-.112*toe+.055*midfoot,.12,1.);
    vec3 warm=vec3(.431,.337,.291)+vec3(.026,.013,.012)*tint+vec3(.012)*micro;
    warm+=vec3(.011,.005,.003)*smoothstep(.65,.87,pad);
    vec3 dye=mix(vec3(.122,.108,.106),warm,transmission);
-   dye=mix(dye,vec3(.231,.194,.176),.18*toe);
+   dye=mix(dye,vec3(.231,.194,.176),.21*toe);
    vec3 halfVec=normalize(look+lamp);
    vec3 weft=normalize(vec3(1.,.11,.065)-nn*dot(nn,vec3(1.,.11,.065))+vec3(.0001));
    float stretch=dot(weft,halfVec);
    float lobe=pow(max(0.,dot(nn,halfVec)),9.)*exp(-3.8*stretch*stretch);
    float glint=pow(max(0.,dot(nn,normalize(vec3(-.28,1.,.15)+.38*look))),6.);
    float grazing=pow(1.-mu,2.)*sky;
-   float fibres=(.04*sky+.079*lobe+.056*glint+.046*grazing+.063*bounce);
+   float fibres=(.039*sky+.074*lobe+.047*glint+.045*grazing+.057*bounce);
    fibres*=.97+.33*(.48-detail.b)+.28*bumpKey-.16*toe;
    vec3 woven=(dye*scattered+vec3(.945,.974,1.)*fibres)*depth;
-   woven*=1.+.053*clearRib*sin(6.2831853*rib)+.141*(detail.r-.54)+.081*bumpKey+.043*(detail.g-.38);
+   woven*=1.+.039*clearRib*sin(6.2831853*rib)+.125*(detail.r-.54)+.074*bumpKey+.042*(detail.g-.38);
    float steep=smoothstep(.52,.88,abs(nn.y));
-   float keep=(.37-.135*toe)*(1.-.89*steep)*smoothstep(.17,.86,weight);
+   // Use the re-baked view field on both sides of the arch, but avoid unstable grazing samples.
+   float keep=(.415-.136*toe)*(1.-.81*steep)*smoothstep(.18,.85,weight);
+   float hemPhase=tc.x*6.2831853;
+   float seamPos=.938+.0038*cos(hemPhase*2.)-.0021*sin(hemPhase);
+   float seamD=abs(tc.y-seamPos);
+   float aa=max(fwidth(tc.y),.0003);
+   float seam=(1.-smoothstep(.00065,.00165+aa,seamD))*(1.-smoothstep(.0009,.0028,aa));
+   woven*=1.-.048*seam;
+   woven+=vec3(.008,.007,.006)*seam*sky;
+   keep*=smoothstep(.14,.595,mu)*(1.-cap);
    float thread=tc.x*186.;
-   float threadFilter=1.-smoothstep(.18,.55,fwidth(thread));
-   woven*=1.+.041*threadFilter*cos(6.2831853*thread)+.105*(detail.r-.49)+.041*micro;
-   vec3 baked=clamp(res,.69*woven,1.31*woven);
+   float threadFilter=(1.-smoothstep(.17,.53,fwidth(thread)))*(1.-.53*toe);
+   woven*=1.+.033*threadFilter*cos(6.2831853*thread)+.105*(detail.r-.49)+.041*micro;
+   vec3 tipWeave=(dye*scattered+vec3(.945,.974,1.)*fibres)*depth;
+   float tipGrain=fleck(tip*vec2(8.1,12.8))-.5;
+   woven=mix(woven,tipWeave*(1.+.053*micro+.036*tipGrain),cap);
+   vec3 baked=clamp(res,.716*woven,1.265*woven);
    res=mix(res,mix(woven,baked,keep),ankle);
  }
 #endif
@@ -1087,4 +1131,4 @@ function render(now){if(sim)folds(now);
  requestAnimationFrame(render)}
 G.attributes.position.needsUpdate=true;B.set(base);$('status').remove();requestAnimationFrame(render)
 }
-start().catch(failed);</script></body></html>
+start().then(retireReplacedAssets).catch(failed);</script></body></html>
