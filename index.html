@@ -43,7 +43,7 @@ aside{text-align:center;font-size:12px;color:#544e49;margin:0 0 13px;letter-spac
 #resume[hidden]{display:none}
 </style><link rel="icon" href="data:,"></head><body>
 <header><div><strong>绯线</strong><em>01</em><small>暮灰　/　窗光　·　灰格压褶</small></div><div class="lens"><button type="button" id="cuff" aria-pressed="false" aria-label="袜口特写"><svg viewBox="0 0 24 24"><path d="M4 5.5c5 2.1 11 2.1 16 0l-1 5a26 26 0 0 1-14 0zM5 11l1.3 8m12.7-8-1.3 8"/></svg>袜口</button><button id="focus"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/><circle cx="12" cy="12" r="4"/></svg><span>近看</span></button></div></header>
-<main id="stage"><div id="status" role="status"><b>暮灰 <em>01</em></b><div class="rail"><i id="meter"></i></div><span id="phase">正在载入原画质场景</span><span id="amount">0 / 221.6 MB</span><button id="resume" hidden>重新载入</button><noscript>请用启用 JavaScript 的浏览器打开</noscript></div></main>
+<main id="stage"><div id="status" role="status"><b>暮灰 <em>01</em></b><div class="rail"><i id="meter"></i></div><span id="phase">正在载入原画质场景</span><span id="amount">0 / 224.7 MB</span><button id="resume" hidden>重新载入</button><noscript>请用启用 JavaScript 的浏览器打开</noscript></div></main>
 <footer><aside id="hint">拖空白旋转　·　双指缩放　·　选撕裂可撕袜</aside>
 <nav><button id="grip" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M8 11V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6q0 7-7 7h-2q-3 0-5-4l-3-5q0-3 3-1l2 2Z"/></svg>掀裙</button>
 <button id="tear" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 3H3v18h6l4-7-5-2 6-9h7v18h-6M15 9l2 2-1 2"/></svg>撕裂</button>
@@ -80,7 +80,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script><script>
 const $=x=>document.getElementById(x), host=$('stage'),PI=Math.PI,clamp=(x,m,M)=>Math.min(M,Math.max(m,x)),smooth=x=>(x=clamp(x,0,1),x*x*(3-2*x));
 const geometrySpec=[["waist", 167866, 296064], ["steel", 2004, 3900], ["skin", 243621, 486832], ["skirt", 48510, 96000], ["knit", 417882, 831488], ["rose", 116164, 231424], ["trim", 66608, 132600], ["swim", 288314, 572336]];
-const catalog={"contact":["m01-325acd369822.bin",1253646,"325acd3698224ccdacb64b664abe6df021d167036e5efabb8f8913ce012e1270"],"twill":["m02-38131850fd56.bin",8582335,"38131850fd5603d7c2ba73e2a504327de4913e78f6e2e3cf850f615160bd90ea"],"loops":["m03-b9ce254331db.bin",2198377,"b9ce254331db10aed465e55e7e88878952a406134fb2ec2e85c1690844076adb"],"grain":["m04-eb40156bf6f2.bin",1917110,"eb40156bf6f258b2898eff4bf8cd56832cd72b28cb2c5e1c0a3caae8b50ef97b"],"ribbon":["m05-d8eabbd7b1f5.bin",972847,"d8eabbd7b1f515606c767bc419441fda21ccc1dc781c5d6fd77232482b90e0f0"],"waist":["m06-c13a87d4cf32.bin",8924480,"c13a87d4cf329a201167ec5e0941e28c25750d383d84887b3fb283ccb4c63be6"],"steel":["m07-21a7420eb13e.bin",110928,"21a7420eb13e47871f5d2c4156915911ab017fac2612abe5d37085f04aef42e9"],"skin":["m08-d0521f523a9e.bin",13637856,"d0521f523a9e50b2dbd8318a48fdeec933a0c0963d89e631ff919c6216960f45"],"skirt":["m09-3033c9291a0b.bin",2704320,"3033c9291a0b48caf90d76c9907456ffa9ef0d5e05b21e1adc142dc8cb93ed39"],"knit":["m10-d5ac7ab9df36.bin",23350080,"d5ac7ab9df3653d1abcd7f8355cf02ad688667f1d4b08b426668370e41ce4d2c"],"rose":["m11-2eb3a9cb3bd3.bin",6494336,"2eb3a9cb3bd320256460e02f7c9b8ae52bb0d1059930864f3bce474b717019ff"],"trim":["m12-e11453afe8d9.bin",3722656,"e11453afe8d985c7fcc267ef8449955e6853b6d05e3848e6ef3d8ad0b5f540c3"],"swim":["m13-0c686b6c5e05.bin",16094080,"0c686b6c5e05410fff51efdb9b8548bc2a41fd801496b5fffc26ce8a33a90a1f"],"L0":["m14-f3c94cff218b.bin",7340032,"f3c94cff218b1e154cbbac03bc0875938468f1e28f8479fe28f6e4c44d9528a5"],"L1":["m15-37bc6f9c39fe.bin",7340032,"37bc6f9c39fe47e4cc99340615509aa01258063f2b751a0088dfa47eb133fe2a"],"L2":["m16-03635ad722f4.bin",7340032,"03635ad722f423a5c0b620691cd4ad459289710b1af8ac47cba351bed9922aa8"],"L3":["m17-1fcd0dad1459.bin",7340032,"1fcd0dad14590c065f4b77ffb67810d8a7be29701a751c8ecdd77518861b594d"],"L4":["m18-57e229f0e6b1.bin",7340032,"57e229f0e6b112a5e03b6530390e9dde8b7b2fdab7b9adc32161d0734a070a7e"],"L5":["m19-013a120a41b3.bin",7340032,"013a120a41b3f857546a6ffda10fd5d04acd6803780504dd64bca17f1fdd9414"],"L6":["m20-31e2f2480be7.bin",7340032,"31e2f2480be72f253f65f444702317e9bd502f1a846c22e9377dc7044f2a5da0"],"L7":["m21-d444230d4cc1.bin",7340032,"d444230d4cc1ef9cddcbc83497c676a8f0e9e33652b27292200d210800d6cf6a"],"A0":["m22-b818cae9d883.bin",4194304,"b818cae9d88327646af54a3ef7e46c209cf0993cde0be2076fe33860175b9e80"],"A1":["m23-6c4652652b15.bin",4194304,"6c4652652b15c1801d0660b4a8b3973f0ee7466f0bc694981f94053fd2134242"],"A2":["m24-c01fd745a465.bin",4194304,"c01fd745a465769c52e9a6aa9354c15416f87c221957d5d44c5bca6f633f5da6"],"A3":["m25-c73ea2ee6525.bin",4194304,"c73ea2ee6525c5ca0df1e83f8afa8cabd97d07ec60ff14ef4066248000a7220a"],"A4":["m26-55764ac6733f.bin",4194304,"55764ac6733f0f371887b4b5bd0b1223d4c0afc258b1eb69a278a3db053b1600"],"A5":["m27-d32adb5b42c3.bin",4194304,"d32adb5b42c32c39a964e47a65172a91d44eb0fd240dec7952792e7b984a92eb"],"A6":["m28-9422325389fa.bin",4194304,"9422325389faf6bc5db199f8ffdb8b0494ae5a76db92cdd7742082f18bc29729"],"A7":["m29-75ae1248ac67.bin",4194304,"75ae1248ac67e265d26d3b134d4f42bc9bfd1463f7ed48174f75571f808cf70f"],"F0":["m30-50b021652676.bin",4915200,"50b0216526764e8767e0215c3c37333115fde251f49ec877b960e481afd20540"],"F1":["m31-6163fb77e4ee.bin",4915200,"6163fb77e4eecb6dc8a11092473e9008573c23e0c46b322037d04e5791052a7d"],"F2":["m32-52a062e3ab34.bin",4915200,"52a062e3ab3489feaccaf0913ea5e06f652df53cf9092501bf47554179f8335f"],"F3":["m33-ec2bb36df479.bin",4915200,"ec2bb36df479995e55357daa9d4b86d5495c09c84348f14404b35eb982a09beb"],"F4":["m34-be3e99c99eec.bin",4915200,"be3e99c99eecb54eef07e6a877562cbeb5e98f1e7ad065882b4b0dc5b5bb1340"],"F5":["m35-1962d432801b.bin",4915200,"1962d432801bde071827ebb4c457f3d101ccad0b4b9b15c2580f78cd7b6b7a7d"],"F6":["m36-2bcf09e99172.bin",4915200,"2bcf09e991721197da5080dd8568480f525711bac8f90c22e2585ce9ec651fc9"],"F7":["m37-20ae34701c9c.bin",4915200,"20ae34701c9c48304aa5050cc99e65a480b37c313e492a29087fa7a8b44d1669"]};
+const catalog={"contact":["m01-325acd369822.bin",1253646,"325acd3698224ccdacb64b664abe6df021d167036e5efabb8f8913ce012e1270"],"twill":["m02-38131850fd56.bin",8582335,"38131850fd5603d7c2ba73e2a504327de4913e78f6e2e3cf850f615160bd90ea"],"loops":["m03-00b59db42bc4.bin",3360608,"00b59db42bc4f700e1f2252155d398c8cab9517c052f8b641d903425598f8e55"],"grain":["m04-23f8f65ddc55.bin",3865959,"23f8f65ddc55ac7622da27727ac730fd62cc1f4ecec911b728329621dcea5722"],"ribbon":["m05-d8eabbd7b1f5.bin",972847,"d8eabbd7b1f515606c767bc419441fda21ccc1dc781c5d6fd77232482b90e0f0"],"waist":["m06-c13a87d4cf32.bin",8924480,"c13a87d4cf329a201167ec5e0941e28c25750d383d84887b3fb283ccb4c63be6"],"steel":["m07-21a7420eb13e.bin",110928,"21a7420eb13e47871f5d2c4156915911ab017fac2612abe5d37085f04aef42e9"],"skin":["m08-d0521f523a9e.bin",13637856,"d0521f523a9e50b2dbd8318a48fdeec933a0c0963d89e631ff919c6216960f45"],"skirt":["m09-3033c9291a0b.bin",2704320,"3033c9291a0b48caf90d76c9907456ffa9ef0d5e05b21e1adc142dc8cb93ed39"],"knit":["m10-d5ac7ab9df36.bin",23350080,"d5ac7ab9df3653d1abcd7f8355cf02ad688667f1d4b08b426668370e41ce4d2c"],"rose":["m11-2eb3a9cb3bd3.bin",6494336,"2eb3a9cb3bd320256460e02f7c9b8ae52bb0d1059930864f3bce474b717019ff"],"trim":["m12-e11453afe8d9.bin",3722656,"e11453afe8d985c7fcc267ef8449955e6853b6d05e3848e6ef3d8ad0b5f540c3"],"swim":["m13-0c686b6c5e05.bin",16094080,"0c686b6c5e05410fff51efdb9b8548bc2a41fd801496b5fffc26ce8a33a90a1f"],"L0":["m14-5a7e3eb83a0a.bin",7340032,"5a7e3eb83a0af62fc84f17b80ca7bfc56c18f6fb4b6c89dedafd801cc87fcdbe"],"L1":["m15-fdaf474ff08a.bin",7340032,"fdaf474ff08a0169b0a29cfef9ba43e168fb72ef59bed821a3ea2668ca2338bf"],"L2":["m16-8f11c03035cc.bin",7340032,"8f11c03035cceceaa90850faf716d2e18d0e0dea9228307c2d32dfcd785dbc42"],"L3":["m17-4de5fccfed76.bin",7340032,"4de5fccfed765bc6aa0d05f6d916c8194824b399f544c009f3b99405b9bb1ab6"],"L4":["m18-48d76c48f28c.bin",7340032,"48d76c48f28c7d1194cfd0d85aecd4dc41c09c7fdabf09238045a1b27e4b65b3"],"L5":["m19-ae2fd3cd3090.bin",7340032,"ae2fd3cd3090da0f7ab1de71dcab1043b5ab00c199ebf04800ab7b81e0fc554b"],"L6":["m20-b18868c6d129.bin",7340032,"b18868c6d129f9f1d92cef8f0e5568689330865015aae0db86914be2704e21de"],"L7":["m21-dea07a500e58.bin",7340032,"dea07a500e58ed2fb1c6abf4c1eb668319f58c968a012253a978d8b8378e521f"],"A0":["m22-3094bc463d63.bin",4194304,"3094bc463d63802a2cd89d218efad236473168575c3889be358732c8a50e779e"],"A1":["m23-2b0547f55ca0.bin",4194304,"2b0547f55ca07fe460b94c4d0ee3ff21ff0672fab588786af4b88f53d1c4128d"],"A2":["m24-f51cc1d5c283.bin",4194304,"f51cc1d5c283d79e3bfaa1560b798d338d115a6e44d4d0ea9cc182459bae6ddf"],"A3":["m25-b3ff56b07356.bin",4194304,"b3ff56b07356ab7ecc7b606f61ea60224b3a36db962737e5da45ab47e8ed280b"],"A4":["m26-4a32fc320f90.bin",4194304,"4a32fc320f901f9630540c3cf4f714c57ecce2bd6438be377c5c30f78235a94c"],"A5":["m27-2b7ad7bcaad7.bin",4194304,"2b7ad7bcaad7872a41953a30df7294a1a386c34e6182cbbdc425be9936679e5f"],"A6":["m28-8c74bf394daa.bin",4194304,"8c74bf394daad6385a11dbfed42779d1240ca5aeed3ca57805740d2719a40c4a"],"A7":["m29-b8d36c85f2e7.bin",4194304,"b8d36c85f2e7a71a825d3225900e064b30f1bb99cdfe53dcc0beb4d91a20bf94"],"F0":["m30-d2074e0729ca.bin",4915200,"d2074e0729ca10a092111a5b3bee06f3b0511c8f6d820dd706ad94988e7ec40f"],"F1":["m31-389b6d86a442.bin",4915200,"389b6d86a44274b4829f7de3b642b2a3c29b3f5f12040f94c657c05cae78c672"],"F2":["m32-a6f1b791ccc3.bin",4915200,"a6f1b791ccc3f0465b2d00fd2c6c6d512c085e73467ad2094626e6f598db0bd6"],"F3":["m33-392831363fa8.bin",4915200,"392831363fa8ccb7b25ede22de35173d9ee17f658eec6a2045b5aba39e8601ef"],"F4":["m34-bd70259ffc50.bin",4915200,"bd70259ffc509d026207229921b8201667dd9f0cd5c615baaa1c52092275e99a"],"F5":["m35-5e54aad5c7cc.bin",4915200,"5e54aad5c7ccad29de110de7124b172a4fe4eb7f37e182afac53ea277679a360"],"F6":["m36-0cd6d0c8d553.bin",4915200,"0cd6d0c8d553a77ff5602acfc437108516a7b92a015c4c2c981fca7be9232984"],"F7":["m37-a82b1d64d737.bin",4915200,"a82b1d64d7373bb65cc74428bf4dc049ae96baee2d2fe109835a8175b475d02b"]};
 const statusNode=$('status');
 const meter=$('meter'),caption=$('phase'),amount=$('amount'),retryLoad=$('resume');
 const totalBytes=Object.values(catalog).reduce((s,v)=>s+v[1],0);
@@ -209,7 +209,7 @@ clothDepth.texture.generateMipmaps=true;
 const depthScene=new THREE.Scene(),keyCam=new THREE.OrthographicCamera(-38,38,38,-38,1,172);
 keyCam.position.set(-44,87,48);keyCam.lookAt(0,13,-3);keyCam.updateMatrixWorld();
 const keyMatrix=new THREE.Matrix4().multiplyMatrices(keyCam.projectionMatrix,keyCam.matrixWorldInverse);
-const uniforms={occlusion:{value:clothDepth.texture},keyMatrix:{value:keyMatrix},lift:{value:0},look:{value:new THREE.Vector3()}};
+const uniforms={tug:{value:new THREE.Vector4(0,0,0,0)},tugAxis:{value:new THREE.Vector3(0,1,0)},anchorNormal:{value:new THREE.Vector3(0,0,1)},occlusion:{value:clothDepth.texture},keyMatrix:{value:keyMatrix},lift:{value:0},look:{value:new THREE.Vector3()}};
 for(let k=0;k<8;k++){
  caption.textContent='正在载入棚拍光影　'+(k+1)+' / 8';
  let t=new THREE.DataTexture(await rawblock('L'+k),1024,1792,THREE.RGBAFormat,THREE.UnsignedByteType);
@@ -235,6 +235,11 @@ const hosiery=[];let core,legs;
 const vs=`
 #ifdef KNIT
 attribute vec3 fitField;
+attribute float loosen;
+uniform vec4 tug;
+uniform vec3 tugAxis,anchorNormal;
+varying vec3 vStress;
+varying float ladder;
 varying vec3 fit;
 #endif
 #if defined(KNIT) || defined(TRIM) || defined(ROSE)
@@ -262,12 +267,54 @@ void main(){
  #else
  restV=position;restN=normal;
  #endif
- gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+ // The mesh stays in material coordinates at rest. Dragging displaces it along
+// a soft contact patch. Its analytic slope rotates the normal with the patch.
+vec3 drawPoint=position;
+#ifdef KNIT
+ ladder=loosen;
+ vStress=vec3(0.);
+ if(tug.w>.00001 && position.x*tug.x>0.){
+    vec3 rel=position-tug.xyz;
+    float depth=dot(rel,anchorNormal);
+    vec3 plane=rel-anchorNormal*depth;
+    float s=dot(plane,tugAxis);
+    float r2=dot(plane,plane)+.27*s*s+3.1*depth*depth;
+    float gate=clamp(1.-r2/28.8,0.,1.);
+    float face=smoothstep(.03,.51,dot(normal,anchorNormal));
+    float safe=smoothstep(.014,.066,uv.y)*smoothstep(-56.92,-55.21,position.y);
+    float intact=1.-smoothstep(.09,.56,runs);
+    float w=gate*gate*face*safe*intact;
+    float peak=.49+.51*gate*gate*gate;
+    float elong=tug.w*w*peak;
+    vec3 towards=.84*anchorNormal+.78*tugAxis;
+    drawPoint+=towards*elong;
+    vec3 g=(plane+.27*s*tugAxis+3.1*depth*anchorNormal)*(-2./28.8);
+    vec3 grad=g*(tug.w*gate*face*safe*intact*(.98+2.55*gate*gate*gate));
+    grad-=normal*dot(grad,normal);
+    wn=normalize(normal-dot(normal,towards)*grad/max(.32,1.+dot(grad,towards)));
+    normalv=normalMatrix*wn;
+    vStress=vec3(tug.w*sqrt(w),s,dot(plane,cross(anchorNormal,tugAxis)));
+ }
+#endif
+gl_Position=projectionMatrix*modelViewMatrix*vec4(drawPoint,1.);
+
  #ifdef LEGS
  gl_Position.z+=.00042*(1.-smoothstep(-52.,-47.,position.y));
  #endif
 }`;
 const fs=`varying vec2 tc;
+#ifdef KNIT
+varying vec3 vStress;
+varying float ladder;
+float slack(float d,float w){
+ float a=d/w;
+ return .97*exp(-a*a)-.91*exp(-.96*(a+1.1)*(a+1.1));
+}
+float hair(float d,float w,float f){
+ float a=max(.003,f);
+ return min(1.,max(.0,min(d+a,w)-max(d-a,-w))/(2.*a));
+}
+#endif
 #ifdef KNIT
 varying vec3 fit;
 #endif
@@ -346,7 +393,7 @@ float line(float a){return 1.-smoothstep(.005,max(.025,fwidth(a)*.9),abs(fract(a
 void main(){
 #ifdef LEGS
  vec2 rangeY=p.x<0.?runsY.xy:runsY.zw;
- if(p.y<rangeY.x||p.y>rangeY.y)discard;
+ if(p.y< -53.6&&(p.y<rangeY.x||p.y>rangeY.y))discard;
 #endif
 vec3 N=normalize(normalv);if(!gl_FrontFacing)N=-N;
 float v=clamp(abs(N.z),0.,1.);
@@ -354,7 +401,8 @@ float key=max(0.,dot(N,normalize(vec3(-.68,.64,.73))));
 float rim=max(0.,dot(N,normalize(vec3(1.,.28,-.15))));
 float spec=pow(max(dot(N,normalize(vec3(-.31,.24,1.))),0.),14.);
 float f=pow(1.-v,2.);float l=.61+.46*key+.34*rim;
-float grain=hash2(gl_FragCoord.xy)-.5;
+float fabricAlpha=1.;
+ float grain=hash2(gl_FragCoord.xy)-.5;
  vec3 surf=normalize(wn);
  vec3 lightDir=normalize(vec3(-.77,.84,.693));
  vec3 halfDir=normalize(look+lightDir);
@@ -369,7 +417,11 @@ float grain=hash2(gl_FragCoord.xy)-.5;
  #elif defined(ROSE)
  vec2 fineUV=tc*vec2(10.,.335);
  #elif defined(KNIT)
- vec2 fineUV=tc*vec2(10.,17.);
+ vec2 fineUV=tc*vec2(10.,20.);
+  // Weave coordinates are continuous around the closed knot. Tiny deviations
+  // prevent the regular repeat from turning into a moire pattern.
+  vec2 yarnCM=vec2(4.9*tc.x+restV.z*.167,tc.y*9.6);
+  fineUV+=vec2(.0033*sin(1.12*restV.z+.41*restV.y),.0025*sin(1.32*restV.x+.75*restV.y));
  #elif defined(WAIST)
  vec2 fineUV=tc*vec2(9.,1.);
  #elif defined(STEEL)
@@ -423,29 +475,57 @@ if(splitAt>-.82){
  vec3 coord=restV-vec3(0.,-7.8,-2.);
  #endif
  #if defined(KNIT) || defined(TRIM) || defined(ROSE)
- float frayLine=0.;
- if(snag>.47){
-   #ifdef KNIT
-    // A few ladder filaments taper obliquely into the opening. No repeated horizontal bars.
-    vec2 z=vec2(p.x+.39*p.z,p.y);
-    float phase=z.x*.32+z.y*1.15;
-    float y0=z.y+.24*z.x+.104*sin(1.5*z.x+.31*z.y)+.058*sin(phase*3.);
-    float row=floor(y0*1.97);
-    float rnd=hash2(vec2(row,3.41)),ran=hash2(vec2(row,7.73));
-    float u0=fract(y0*1.97);
-    float g0=.14+.72*rnd+.096*sin(z.x*2.3+row)+.042*cos(z.x*3.7);
-    float edgeLen=.65+.295*ran;
-    float segment=smoothstep(.15,.76,sin(z.x*1.58+row*8.2));
-    float endFade=(1.-smoothstep(.55,edgeLen,snag));
-    float cobweb=(1.-smoothstep(.007,.078,abs(u0-g0)))*max(.92*endFade,segment*step(.705,rnd));
-    float path=z.x*5.6+.54*sin(phase*2.+z.x);
-    float bleed=max(.0,1.-smoothstep(.52,.59+.31*hash2(vec2(floor(path),3.54)),snag));
-    frayLine=max(cobweb,(1.-smoothstep(.015,.145,abs(fract(path)-.5)))*bleed);
-    if(snag>.5&&frayLine<.11)discard;
-   #else
-    if(snag>.5)discard;
-   #endif
+ #ifdef KNIT
+ // Fragment coverage for the unroving wale and individual broken courses.
+ // Lateral density comes from the tube's UVs, so neither shimmer nor tears
+ // change locations when the camera moves. Width is integrated over a pixel.
+ float yarnAlpha=1.;
+ float filaments=0.;
+ float rimOfHole=0.;
+ float holePhase=0.;
+ float splitYarn=0.;
+ if(snag>.004||ladder>.007){
+    float gx=320.*tc.x;
+    float gy=960.*tc.y;
+    vec2 cells=vec2(gx,gy);
+    float wave=fleck(cells*vec2(.317,.125)+vec2(.17,.4))-.5;
+    float lint=fleck(cells*vec2(.569,1.07))-.5;
+    float warp=fleck(cells*vec2(1.19,.078))-.5;
+    float signedGap=snag-.5+wave*.124+lint*.080+warp*.108;
+    float smoothEdge=clamp(.61*fwidth(snag)+.011,.013,.175);
+    float hole=smoothstep(-smoothEdge,smoothEdge,signedGap);
+    float m=gy+.26*sin(.39269908*gx+.14*gy)+.123*sin(.863938*gx-.096*gy)+.32*wave;
+    float row=floor(m),wx=max(.006,.5*fwidth(gx)),wy=max(.006,.5*fwidth(m));
+    float rand1=hash2(vec2(row,3.7));
+    float rand2=hash2(vec2(14.,row));
+    float yc=.5+.33*(rand1-.5)+.084*sin(gx*.31+5.27*row);
+    float str=abs(fract(m)-yc);
+    float strand=hair(str,.068+.057*rand2,wy);
+    float lineBase=gx+.125*sin(gy*.287+gx*.222)+.034*sin(gy*1.05)+.051*wave;
+    float pick=hash2(vec2(11.,floor(lineBase)));
+    float waleHair=hair(abs(fract(lineBase)-.5),.044+.044*pick,wx);
+    float openRun=smoothstep(.115,.96,ladder);
+    // Some course loops are still spanning the tear, others have slipped free.
+    float hang=.014+.031*rand2*rand2+.039*smoothstep(.74,1.,rand1);
+    float broken=(1.-smoothstep(hang-.027,hang+.049,signedGap));
+    float span=.16*smoothstep(.977,.997,rand1);
+    float across=strand*max(broken,span)*(.51+.29*rand2);
+    float along=waleHair*(1.-smoothstep(.006,.024+.050*pick*pick,signedGap));
+    float curls=hair(abs(fract(m+.255*sin(3.11*gx))-.56),.036,wy)*smoothstep(.2,.9,pick)*(1.-smoothstep(.001,.065,signedGap));
+    float thread=clamp(max(max(across,along),.43*curls),0.,.96);
+    float meshSpread=.926+.214*warp+.093*lint;
+    float wispy=clamp(openRun*(.595-.35*strand-.103*waleHair)*meshSpread,0.,.623);
+    filaments=hole*thread;
+    rimOfHole=exp(-abs(signedGap)*19.25)*(.72+.28*pick);
+    holePhase=hole;
+    splitYarn=wispy;
+    yarnAlpha=(1.-wispy)*(1.-hole)+filaments;
+    if(yarnAlpha<.012)discard;
  }
+
+ #else
+ if(snag>.5)discard;
+ #endif
  #endif
  lightField(studio0,vec2(0.265767533,0.964037146),coord,rn);
 lightField(studio1,vec2(0.869603228,0.493751179),coord,rn);
@@ -511,9 +591,18 @@ float weight=smoothstep(.00009,.012,total)*smoothstep(.045,.55,strongest);
  if(!gl_FrontFacing){lit*=.86;weight*=.78;res*=1.3;}
 #endif
 #ifdef KNIT
- lit*=1.+.116*(detail.r-.55)+.116*bumpKey;
+ lit*=1.+.035*(detail.r-.546)+.052*bumpKey;
 #endif
-res=mix(res,lit,weight);
+#ifdef LEGS
+ // Lower confidence on the contour so a neighboring projection cannot flash through.
+ float tissue=smoothstep(.125,.68,front);
+ float cavity=1.-smoothstep(.05,1.65,abs(p.x));
+ vec3 diffuseSkin=vec3(.833,.622,.509)*(.537+.418*skyWrap+.197*softRim+.125*surf.y);
+ lit=clamp(lit,diffuseSkin*.685,diffuseSkin*1.269);
+ res=mix(diffuseSkin,lit,weight*tissue)*(1.-.117*cavity);
+ #else
+ res=mix(res,lit,weight);
+ #endif
 #ifdef SKIRT
  // A true 2/2 bias twill in the existing cloth coordinates.
  float fuzz=detail.g-.612;
@@ -553,59 +642,109 @@ res=mix(res,lit,weight);
  vec3 tint=vec3(1.193,.966,.841)*lum;
  vec3 oldColor=res;
  res=mix(res,tint,.145);
- res*=1.+.146*(detail.r-.501)+.059*bumpKey;
+ float haze=detail.r-.5;
+ float poreShadow=clamp(.556-detail.g,-.27,.33);
+ res*=1.+.264*haze+.084*bumpKey-.061*poreShadow;
+ res+=vec3(.015,-.002,-.005)*(fleck(restV.xy*.64+.073*restV.z)-.5);
+ #ifdef LEGS
+ float foldFlush=exp(-.072*(p.y+16.86)*(p.y+16.86));
+ res+=vec3(.009,-.013,-.018)*foldFlush;
+ res*=1.-.033*foldFlush;
+ #endif
  res+=vec3(1.,.94,.87)*(.011*glossKey+.044*glossKey*(.5-detail.b));
  vec2 derma=vec2(p.x+.46*p.z,p.y+.113*p.z);
- float mottling=(fleck(derma*.381)-.5)*.043+(fleck(derma*1.66)-.5)*.022;
+ float mottling=(fleck(derma*.348)-.5)*.037+(fleck(derma*1.79)-.5)*.017+.019*haze;
  float flush=.041*exp(-.075*(p.y+16.)*(p.y+16.));
- res+=vec3(1.,.321,.24)*(mottling+flush);
+ res+=vec3(1.,.357,.27)*(mottling+.74*flush);
  float warmLight=(.5+.5*skyWrap)*(.76+.24*innerFade);
  res*=mix(vec3(.905,.9,.918),vec3(1.079,1.048,1.037),warmLight);
  res+=vec3(.022,.018,.016)*directional;
  res=mix(oldColor,res,coverMask);
 #endif
 #ifdef KNIT
- float taper=1.-smoothstep(.815,.934,tc.y);
- float brushed=pow(max(0.,dot(N,normalize(vec3(-.63,.108,.8)))),12.);
- float glitter=clamp(1.+1.8*(.467-detail.b)+.65*bumpKey,.63,1.25);
- float rib=tc.x*238.;
- float clearRib=1.-smoothstep(.17,.54,fwidth(rib));
- res*=1.+.029*clearRib*sin(6.2831853*rib);
- res+=vec3(.008,.008,.007)*brushed*glitter*taper;
- res*=1.+.126*(detail.r-.55)+.078*(detail.g-.38);
-
- // The longer optical path at grazing angles extinguishes the skin first.
- // Thread direction follows the knitted tube. Integrate the broad window
- // over a taller highlight than the transverse yarn glint.
- float pathT=exp(-.622/(.205+.795*front));
- float thin=1.-smoothstep(.596,.736,tc.y);
- float localTone=clamp(.75+.255*skyWrap+.136*softRim+.152*surf.y,.44,1.142);
- vec3 backing=mix(vec3(.674,.489,.418),vec3(.822,.633,.526),skyWrap);
- vec3 filament=vec3(.090,.082,.103)*(.81+.23*skyWrap);
- vec3 gauze=mix(filament,backing,pathT*.908)*localTone;
- float hspan=dot(surf.xz,normalize(halfDir.xz+vec2(.0001)));
- float windowBand=pow(max(0.,hspan),20.)*smoothstep(-.82,.44,dot(surf,halfDir));
- float knitting=clamp(.96+.56*(.49-detail.b)+.31*bumpKey,.61,1.28);
- float softness=(.023*windowBand+.019*directional+.018*softRim)*knitting;
- gauze+=vec3(.982,.984,1.)*softness+.047*softRim*softRim;
- float shadowK=.845+.155*innerFade;
- vec2 legCoord=vec2(p.x+.63*p.z,p.y-.14*p.z);
- float capillary=.033*(fleck(legCoord*.57)-.5)+.027*(fleck(legCoord*2.06)-.5);
- float kneeTone=exp(-.056*(p.y+17.75)*(p.y+17.75));
- gauze+=vec3(1.,.52,.29)*(capillary+.044*kneeTone)*pathT;
- float shaft=clamp(dot(surf,normalize(vec3(-.53,.011,.849))),0.,1.);
- gauze+=vec3(.022,.02,.018)*pow(shaft,8.)*(.45+.55*directional)*knitting;
- float fadeTop=smoothstep(-3.3,-.68,p.y);
- gauze*=shadowK*(1.-.109*fadeTop);
- float edgeLight=smoothstep(.135,.594,front);
- float retain=.34+.634*(1.-weight*edgeLight);
- retain=mix(.973,retain,smoothstep(.042,.31,front));
- res=mix(res,gauze,thin*retain);
- res+=thin*(vec3(1.,.989,.962)*softness*.75);
- res*=1.+thin*(.055*clearRib*sin(6.2831853*rib)+.067*(detail.g-.42));
- // Projected light samples are sparse at grazing angles on the instep.
- // Use the local contact field measured on the intact stocking before any tears.
+ // Circular-knit stretch redistributes yarn between the wide and narrow parts
+ // of the same leg. The second surface under the stockings is the actual leg.
+ float legZone=1.-smoothstep(.575,.71,tc.y);
+ float knee=exp(-.048*(p.y+16.75)*(p.y+16.75));
+ float calf=exp(-.034*(p.y+26.65)*(p.y+26.65));
+ float narrow=exp(-.024*(p.y+42.34)*(p.y+42.34));
+ float topBand=1.-smoothstep(.022,.052,tc.y);
  float ankle=smoothstep(.588,.718,tc.y);
+ float edgeFade=smoothstep(.044,.294,front);
+ float normalLight=clamp(.41+.41*skyWrap+.175*softRim+.129*surf.y,.24,1.13);
+ float sideFade=.836+.164*innerFade;
+ float skinTone=exp(-.837/(.145+.855*front));
+ float gauge=.944+.151*smoothstep(-17.,-4.,p.y)+.077*knee+.051*calf-.169*narrow;
+ gauge*=1.-.119*exp(-.46*(p.y+2.18)*(p.y+2.18));
+ vec2 metric=vec2(.805*p.x+.655*p.z,tc.y*72.);
+ float yarnCloud=fleck(metric*vec2(1.68,.526))-.5;
+ float courseNoise=fleck(vec2(metric.x*1.56,metric.y*6.8))-.5;
+ float vein=.39*(detail.r-.546)-.065*(detail.g-.414)+.028*yarnCloud+.023*courseNoise;
+ float tension=vStress.x;
+ float silk=clamp(1.+.83*(.47-detail.b)+.47*bumpKey,.63,1.29);
+ // The specular lobe follows the oriented loop column, not the camera.
+ vec3 dv=dFdx(restV)*dFdy(tc.x)-dFdy(restV)*dFdx(tc.x);
+ vec3 wale=normalize(dv+vec3(.0,.000000002,.0));
+ vec3 weftDir=normalize(cross(wale,surf)+vec3(.000000002));
+ float along=dot(wale,halfDir),across=dot(weftDir,halfDir);
+ float aniso=exp(-3.63*along*along-19.3*across*across)*smoothstep(.03,.43,dot(surf,halfDir));
+ float softbox=exp(-.74*along*along-8.1*across*across)*smoothstep(.17,.73,dot(surf,halfDir));
+ float gloss=(.081*aniso+.043*softbox+.012*directional+.026*softRim*softRim)*silk;
+ float legShade=clamp((.94+.124*skyWrap+.05*softRim+.061*surf.y)*sideFade,.62,1.115);
+ float warp=2.0*detail.r-detail.g-.678;
+ vec3 threadBody=vec3(.111,.098,.112)*(.82+.301*normalLight);
+ threadBody+=vec3(.013,.010,.009)*skyWrap*skyWrap;
+ // Keep contact shadows from Cycles without turning the baked backing into a second layer of skin.
+ vec3 bounced=clamp((res-vec3(.252,.198,.174))*.31,vec3(-.051),vec3(.052));
+ // Grazing rays can cross the other leg at the crease. Ease the baked
+ // contribution out as the inward normal turns away from the window.
+ float inward=smoothstep(.47,.94,-sign(p.x)*surf.x)*(1.-smoothstep(1.54,4.96,abs(p.x)));
+ float reliable=mix(smoothstep(.22,.645,front),smoothstep(.56,.865,front),inward);
+ vec3 nylon=threadBody+weight*bounced*reliable;
+ nylon+=vec3(.981,.978,1.)*(gloss+.026*pow(softRim,3.));
+ float coolEdge=pow(1.-front,1.57)*smoothstep(-.47,.59,dot(surf,normalize(vec3(.81,.18,-.5))));
+ nylon+=vec3(.129,.15,.177)*coolEdge*(.67+.33*silk)+.027*pow(1.-front,3.)*vec3(.86,.89,1.);
+ nylon+=vec3(.025,.020,.014)*pow(1.-front,2.)*skyWrap;
+ float foldShade=1.;
+ // The slack at the ankle forms short, unequal curved folds. The raised portion
+ // catches the window, while the trough contains more layers of yarn.
+ if(tc.y>.488&&tc.y<.797){
+   float xx=p.x-(p.x>0.?3.54:-3.98);
+   float over=p.z-(p.x>0.?1.28:-4.09);
+   float arch=p.y-.14*over+.049*xx*xx+.109*sin(xx*1.17+.23*over)+.08*yarnCloud;
+   float softFront=smoothstep(-.25,.84,surf.z);
+   float zone=exp(-.095*xx*xx)*softFront;
+   float fold=slack(arch+45.36+.113*xx,.155)*.5+slack(arch+46.71-.13*xx,.17)+.54*slack(arch+47.34-.19*xx,.133);
+   float heel=slack(p.y+47.6-.177*xx-.16*over,.21)*.49+slack(p.y+46.47-.05*xx,.14)*.78;
+   foldShade=1.+ .082*zone*fold+.069*(1.-softFront)*heel*exp(-.16*(xx-.72)*(xx-.72));
+ }
+ float flex=1.-smoothstep(-.76,-.14,surf.z);
+ float buckle=p.y+16.4+.078*(p.x>0.?1.:-1.)*p.x+.21*sin(.86*p.x+.32*p.z);
+ foldShade+=.059*(slack(buckle,.17)+.58*slack(buckle-.61,.185))*flex;
+ float lightThrough=skinTone*clamp(gauge+vein,.36,1.31)*legShade;
+ lightThrough*=.971-.778*topBand;
+ lightThrough*=1.-.065*smoothstep(-5.,-1.7,p.y);
+ float fatigue=smoothstep(.012,.365,snag);
+ float drawn=max(tension,.183*fatigue);
+ lightThrough+=(.56-.195*front)*drawn*edgeFade;
+ lightThrough=clamp(lightThrough,0.,.79);
+ nylon*=foldShade*(1.+.092*warp+.076*bumpKey+.068*(detail.g-.414)+.043*yarnCloud);
+ nylon+=vec3(.020,.018,.018)*tension*silk;
+ // Pinch creases radiate from the picked point and relax when the tension is removed.
+ if(tension>.005){
+   float x=vStress.y, y=vStress.z;
+   float flare=sin(6.6*y+.86*sin(1.7*x+2.*y)+2.53*x)*cos(3.1*y-.44*x);
+   nylon*=1.+.22*tension*flare;
+   lightThrough+=.033*flare*tension;
+ }
+ float shaft=pow(clamp(dot(surf,normalize(vec3(-.53,.011,.849))),0.,1.),8.);
+ nylon+=vec3(.014,.012,.011)*shaft*silk;
+ lightThrough=clamp(lightThrough*(.31+.69*foldShade),.0,.79);
+ // At the foot the shell bridges the toes. Use the measured contact channels.
+ vec3 bakedSurface=res;
+ res=nylon;
+
+
  if(ankle>.00001){
    vec3 nn=normalize(wn);
    // At the last few rings the texture coordinates contract to a point.
@@ -629,7 +768,7 @@ res=mix(res,lit,weight);
    float scattered=.391+.276*sky+.378*directional+.198*bounce;
    float micro=fleck((fp+vec2(h,-.61*h))*1.82)-.5;
    float tint=fleck((fp+vec2(-.2*h,.53*h))*.52)-.5;
-   float transmission=exp(-.615/(.22+.78*mu))/.5406;
+   float transmission=exp(-.614/(.22+.78*mu))/.5406;
    transmission*=clamp(.865+.149*(pad-.46)+.035*ridge-.048*trough-.112*toe+.055*midfoot,.12,1.);
    vec3 warm=vec3(.431,.337,.291)+vec3(.026,.013,.012)*tint+vec3(.012)*micro;
    warm+=vec3(.011,.005,.003)*smoothstep(.65,.87,pad);
@@ -644,32 +783,43 @@ res=mix(res,lit,weight);
    float fibres=(.039*sky+.074*lobe+.047*glint+.045*grazing+.057*bounce);
    fibres*=.97+.33*(.48-detail.b)+.28*bumpKey-.16*toe;
    vec3 woven=(dye*scattered+vec3(.945,.974,1.)*fibres)*depth;
-   woven*=1.+.039*clearRib*sin(6.2831853*rib)+.125*(detail.r-.54)+.074*bumpKey+.042*(detail.g-.38);
+   woven*=1.+.133*(detail.r-.546)+.061*bumpKey+.034*(detail.g-.414)+.023*courseNoise;
+   woven+=vec3(.015,.014,.015)*glint*silk;
+   woven*=1.-.026*trough;
    float steep=smoothstep(.52,.88,abs(nn.y));
    // Use the re-baked view field on both sides of the arch, but avoid unstable grazing samples.
    float keep=(.415-.136*toe)*(1.-.81*steep)*smoothstep(.18,.85,weight);
-   float hemPhase=tc.x*6.2831853;
-   float seamPos=.938+.0038*cos(hemPhase*2.)-.0021*sin(hemPhase);
-   float seamD=abs(tc.y-seamPos);
-   float aa=max(fwidth(tc.y),.0003);
-   float seam=(1.-smoothstep(.00065,.00165+aa,seamD))*(1.-smoothstep(.0009,.0028,aa));
-   woven*=1.-.048*seam;
-   woven+=vec3(.008,.007,.006)*seam*sky;
+   float toeJoin=.918+.0055*cos(12.56637*tc.x)-.0032*sin(6.28318*tc.x);
+   float Y=tc.y-toeJoin;
+   float aa=max(fwidth(tc.y),.0001);
+   float cover=smoothstep(-.003-aa,.006+aa,Y);
+   float seam=1.-smoothstep(.00043,.00168+aa,abs(Y));
+   float fold=exp(-pow(abs(Y+.0024)*365.,2.));
+   float bind=.5+.5*cos(6.2831853*tc.x*145.);
+   float visible=1.-smoothstep(.22,.68,fwidth(tc.x*145.));
+   woven*=1.-.076*cover-.083*seam*(.82+.49*visible*bind);
+   woven+=vec3(.018,.016,.014)*fold*sky;
+   woven+=.024*seam*visible*bind*sky;
    keep*=smoothstep(.14,.595,mu)*(1.-cap);
-   float thread=tc.x*186.;
-   float threadFilter=(1.-smoothstep(.17,.53,fwidth(thread)))*(1.-.53*toe);
-   woven*=1.+.033*threadFilter*cos(6.2831853*thread)+.105*(detail.r-.49)+.041*micro;
+   woven*=1.+.067*(detail.r-.546)+.028*micro;
    vec3 tipWeave=(dye*scattered+vec3(.945,.974,1.)*fibres)*depth;
    float tipGrain=fleck(tip*vec2(8.1,12.8))-.5;
    woven=mix(woven,tipWeave*(1.+.053*micro+.036*tipGrain),cap);
-   vec3 baked=clamp(res,.716*woven,1.265*woven);
-   res=mix(res,mix(woven,baked,keep),ankle);
+   vec3 baked=clamp(bakedSurface,.76*woven,1.23*woven);
+   vec3 footColor=mix(woven,baked,keep)*foldShade;
+   footColor+=vec3(.166,.126,.099)*tension*mu;
+   // Premultiply the leg-to-foot transition once, even at extreme zoom.
+   float k=1.-lightThrough;
+   res=mix(k*res,footColor,ankle)/max(.001,mix(k,1.,ankle));
  }
 #endif
 #ifdef ROSE
- float rib=tc.x*325.;
+ float rib=tc.x*294.;
  float weft=sin(6.2831853*rib)*(1.-smoothstep(.18,.52,fwidth(rib)));
- res*=.965+.054*weft+.131*(detail.r-.55)+.145*bumpKey;
+ float fineBand=smoothstep(.018,.145,tc.y)*(1.-smoothstep(.851,.988,tc.y));
+ res*=.951+.036*weft+.176*(detail.r-.546)+.165*bumpKey;
+ res+=vec3(.017,.013,.014)*fineBand*(.38+.62*detail.g);
+ res*=1.-.115*(1.-fineBand);
  res+=.005*glossKey;
  res*=.942+.061*skyWrap;
  res+=vec3(.016,.015,.016)*directional;
@@ -688,17 +838,33 @@ res=mix(res,lit,weight);
 #ifdef STEEL
  res+=vec3(.055,.052,.045)*(.78-detail.b)*glossKey;
 #endif
-#if defined(KNIT) || defined(TRIM) || defined(ROSE)
- if(snag>.1)res*=1.-.34*smoothstep(.12,.5,snag);
- if(snag>.5)res=mix(vec3(.69,.493,.4)*(.71+.29*v),res,.145+.355*frayLine);
+#ifdef KNIT
+    float through=(1.-ankle)*lightThrough;
+    float closed=1.-through;
+    if(snag>.004||ladder>.007){
+      float tornRim=clamp(rimOfHole*1.3,0.,1.);
+      float ruffle=smoothstep(.068,.38,snag)*(1.-smoothstep(.38,.56,snag));
+      float lip=exp(-abs(snag-.409)*29.);
+      res*=1.-.196*ruffle;
+      res+=vec3(.039,.035,.036)*lip*(.36+.64*skyWrap);
+      // Gathered yarns darken the first intact course. Only the remaining
+      // course fragments cover the inside of the hole.
+      closed=mix(closed,.97,tornRim*.78);
+      res=mix(res,(vec3(.084,.064,.067)+.092*skyWrap+.065*silk*directional),holePhase);
+      closed=mix(closed,.87,holePhase);
+      res+=vec3(.028,.020,.018)*splitYarn;
+    }
+    fabricAlpha=clamp(closed*yarnAlpha,.0,1.);
+ #elif defined(TRIM) || defined(ROSE)
+   if(snag>.04)res*=1.-.19*smoothstep(.1,.45,snag);
  #endif
  // Film response applied once, after material shading.
  float value=dot(res,vec3(.2126,.7152,.0722));
  res=mix(res,vec3(value),.087);
  res=mix(res,res*vec3(.949,.985,1.037),.64*(1.-smoothstep(.12,.49,value)));
  res=clamp(res*1.045-.014,vec3(.024),vec3(.984));
- res+=grain*.013;
-gl_FragColor=vec4(res,1.);}`;
+ res+=grain*.0068;
+gl_FragColor=vec4(res,fabricAlpha);}`;
 let under,slit,clothPass=true;
 for(const [name,n,tri] of geometrySpec){
  caption.textContent='正在装配高精度网格…';
@@ -732,12 +898,24 @@ for(const [name,n,tri] of geometrySpec){
    for(const tag of ['position','normal','uv'])leggings.setAttribute(tag,g.attributes[tag]);
    g.setIndex(upperIdx);leggings.setIndex(lowerIdx);
    legs=new THREE.Mesh(leggings,new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:fs,defines:{LEGS:1,SKIN:1},uniforms:withMaps("skin",lower),side:THREE.FrontSide}));
-   legs.visible=false;legs.renderOrder=1;scene.add(legs)
+   legs.visible=true;legs.renderOrder=-2.5;scene.add(legs)
  }
  if(['knit','trim','rose'].includes(name)){
    const mark=new THREE.BufferAttribute(new Float32Array(n),1);mark.setUsage(THREE.DynamicDrawUsage);
    g.setAttribute('runs',mark);
-   hosiery.push({mesh,p,mark});if(name==='knit')core=mesh;
+   let loose=null;
+   if(name==='knit'){
+     core=mesh;
+     loose=new THREE.BufferAttribute(new Uint8Array(n),1,true);
+     loose.setUsage(THREE.DynamicDrawUsage);g.setAttribute('loosen',loose);
+     // The opaque base renders first. The unpremultiplied knit pass writes
+     // depth so the floor can remain last, with no extra fullscreen target.
+     mat.blending=THREE.CustomBlending;
+     mat.blendSrc=THREE.SrcAlphaFactor;mat.blendDst=THREE.OneMinusSrcAlphaFactor;
+     mat.blendSrcAlpha=THREE.OneFactor;mat.blendDstAlpha=THREE.OneMinusSrcAlphaFactor;
+     mat.depthWrite=true;
+   }
+   hosiery.push({mesh,p,mark,loose});
  }
  if(name=='swim')under=mesh;
  if(name=='skirt'){
@@ -1004,62 +1182,298 @@ function slash(a,dx,dy){
  }
  reform()
 }
+// Cloth triangles are stored by neighboring loops. Intersect the static
+// rest-space patch bounds first, then use Three's exact raycast on candidates.
+function indexKnit(mesh){
+ const g=mesh.geometry,i=g.index.array,p=g.attributes.position.array;
+ const step=3*256,patches=[];
+ for(let start=0;start<i.length;start+=step){
+   const stop=Math.min(i.length,start+step),box=new THREE.Box3();
+   let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity;
+   for(let k=start;k<stop;k++){
+     const j=i[k]*3,x=p[j],y=p[j+1],z=p[j+2];
+     x0=Math.min(x0,x);y0=Math.min(y0,y);z0=Math.min(z0,z);
+     x1=Math.max(x1,x);y1=Math.max(y1,y);z1=Math.max(z1,z)
+   }
+   box.min.set(x0,y0,z0);box.max.set(x1,y1,z1);
+   box.expandByScalar(.0001);
+   patches.push(box)
+ }
+ const localRay=new THREE.Ray(),inverse=new THREE.Matrix4();
+ return ()=>{
+   localRay.copy(ray.ray).applyMatrix4(inverse.copy(mesh.matrixWorld).invert());
+   const {start,count}=g.drawRange;
+   let best;
+   try{
+     for(let k=0;k<patches.length;k++){
+       if(!localRay.intersectsBox(patches[k]))continue;
+       g.setDrawRange(k*step,Math.min(step,i.length-k*step));
+       const hit=ray.intersectObject(mesh,false)[0];
+       if(hit&&(!best||hit.distance<best.distance))best=hit
+     }
+   }finally{g.setDrawRange(start,count)}
+   return best
+ }
+}
+const intersectKnit=indexKnit(core);
+
+// Sample the damage contour on the original UV-mapped surface. Small tapered
+// ribbons project out of the edge and curve down, with partial pixel coverage.
+let filamentsMesh=null;
+function clearYarns(){
+ if(!filamentsMesh)return;
+ scene.remove(filamentsMesh);filamentsMesh.geometry.dispose();filamentsMesh.material.dispose();
+ filamentsMesh=null
+}
+function tieYarns(){
+ clearYarns();
+ const g=core.geometry,p=g.attributes.position.array,nn=g.attributes.normal.array;
+ const tris=g.index.array,r=g.attributes.runs.array,uv=g.attributes.uv.array;
+ const pos=[],tans=[],shape=[],ind=[],rows=new Map();
+ let ends=0,bridges=0;
+ const ran=k=>{let j=(Math.imul(k^0x67a2d2b9,0x27d4eb2d))|0;j=Math.imul(j^(j>>>15),0x85ebca6b);return ((j^(j>>>13))>>>0)/4294967296};
+ const read=(src,i)=>new THREE.Vector3().fromArray(src,i*3);
+ function hair(points,rad,opacity,crossing){
+  const n=points.length;
+  for(let j=0;j<n;j++){
+   let t=j/(n-1),v=points[j],s=points[Math.min(n-1,j+1)].clone().sub(points[Math.max(0,j-1)]).normalize();
+   let radius=rad*(crossing?1.-.325*Math.sin(PI*t):1.-.84*t*t);
+   let index=pos.length/3;
+   for(let sign of [-1,1]){
+    pos.push(v.x,v.y,v.z);tans.push(s.x,s.y,s.z);shape.push(sign*radius,opacity,t)
+   }
+   if(j)ind.push(index-2,index-1,index,index,index-1,index+1)
+  }
+ }
+ function edge(i,j){
+   if(i>=j||((r[i]>.5)===(r[j]>.5)))return;
+   const seed=i*31+j*17,roll=ran(seed);
+   const a=r[i]>.5?j:i,b=a===i?j:i;
+   const t=clamp((.461-r[a])/(r[b]-r[a]),0,1);
+   const origin=read(p,a),into=read(p,b),dir=into.clone().sub(origin);
+   const q=origin.lerp(into,t),n=read(nn,a).lerp(read(nn,b),t).normalize();
+   dir.addScaledVector(n,-n.dot(dir)).normalize();
+   let across=new THREE.Vector3().crossVectors(n,dir).normalize();
+   if(q.y< -56.89)return;
+   const v=uv[a*2+1]+t*(uv[b*2+1]-uv[a*2+1]);
+   const row=Math.floor(v*536)+(q.x>0?1024:0);
+   q.addScaledVector(n,.027);
+   if(ran(row*391)>.855){
+    let prev=rows.get(row);
+    if(!prev)rows.set(row,{q,n,dir});
+    else if(!prev.done&&prev.dir.dot(dir)<-.27&&prev.n.dot(n)>.28&&bridges<70){
+     const width=q.distanceTo(prev.q);
+     if(width>.61&&width<4.89){
+       prev.done=true;bridges++;
+       const mid=q.clone().add(prev.q).multiplyScalar(.5);
+       let up=prev.n.clone().add(n).normalize();
+       let bow=.145*width*n.distanceTo(prev.n)+.044+.053*roll;
+       let shift=(ran(seed+17)-.5)*.58;
+       let slack=.036+.154*ran(seed+21);
+       let knots=[];
+       for(let j=0;j<=16;j++){
+        let w=j/16,s=4*w*(1-w);
+        let f=prev.q.clone().lerp(q,w).addScaledVector(up,bow*s).addScaledVector(across,shift*s*(w-.5));
+        f.y-=s*(slack+.037*Math.sin(8.*w+seed)+.047*(w-.5));
+        knots.push(f)
+       }
+       hair(knots,.0068+.0049*ran(seed+4),.455+.294*roll,true)
+     }
+    }
+   }
+   if(roll>.425||ends>=1400)return;
+   ends++;
+   const wide=ran(seed+3),len=.049+.139*wide+.181*Math.pow(wide,5);
+   const bias=ran(seed+2)*1.81-.905,drop=.045+.201*ran(seed+5)*len/.32;
+   const lift=.022+ran(seed+7)*.124;
+   const bend=ran(seed+9)-.5,twist=ran(seed+8)*PI*1.7;
+   const knots=[];
+   for(let j=0;j<=6;j++){
+    let w=j/6;
+    let point=q.clone().addScaledVector(dir,len*w*(1.-.21*w));
+    point.addScaledVector(across,len*w*(bias+.88*bend*Math.sin(4.03*w+twist)));
+    point.addScaledVector(n,lift*Math.sin(2.6*w)+.042*w);
+    point.y-=drop*w*w;
+    knots.push(point)
+   }
+   hair(knots,.0065+.0083*ran(seed+13),.482+.318*ran(seed+11),false)
+ }
+ for(let i=0;i<tris.length;i+=3){
+  const a=tris[i],b=tris[i+1],c=tris[i+2];
+  if((r[a]>.5)===(r[b]>.5)&&(r[a]>.5)===(r[c]>.5))continue;
+  edge(a,b);edge(b,c);edge(c,a)
+ }
+ if(!ind.length)return;
+ const geo=new THREE.BufferGeometry();
+ for(const [key,x] of [['position',pos],['alongYarn',tans],['profile',shape]])geo.setAttribute(key,new THREE.Float32BufferAttribute(x,3));
+ geo.setIndex(ind);
+ const mat=new THREE.ShaderMaterial({
+  uniforms:{pitch:{value:1.}},depthTest:true,depthWrite:false,transparent:true,side:THREE.DoubleSide,
+  vertexShader:'attribute vec3 alongYarn,profile;uniform float pitch;varying vec4 yarn;void main(){vec4 pos=modelViewMatrix*vec4(position,1.); vec3 a=mat3(modelViewMatrix)*alongYarn;vec2 side=normalize(vec2(-a.y,a.x)+vec2(.00001));float radius=abs(profile.x);float effective=max(.687*pitch,radius);pos.xy+=side*sign(profile.x)*effective;gl_Position=projectionMatrix*pos;yarn=vec4(sign(profile.x),profile.y*min(1.,1.23*radius/effective),profile.z,abs(a.x));}',
+  fragmentShader:'varying vec4 yarn;void main(){float a=abs(yarn.x);float l=.35+.29*yarn.w+.119*sin(yarn.z*7.3);float glint=.122*exp(-8.4*abs(yarn.x-.11))*(.39+.61*yarn.w);vec3 dye=vec3(.316,.249,.232)*l+glint;gl_FragColor=vec4(dye,yarn.y*(1.-smoothstep(.42,1.,a)));}'
+ });
+ mat.forceSinglePass=true;
+ const piece=new THREE.Mesh(geo,mat);
+ piece.frustumCulled=false;piece.renderOrder=12;piece.raycast=()=>{};
+ piece.onBeforeRender=()=>{mat.uniforms.pitch.value=height/(host.clientHeight*gl.getPixelRatio())};
+ filamentsMesh=piece;scene.add(piece);dirty=true
+}
+
+// Positions are rest-space centimetres. Only uniform state changes when an
+// elastic pull is released, so repeated handling cannot distort the base mesh.
+let recoil=null;
+function endPull(){
+ const u=uniforms.tug.value;
+ if(u.w>0.)recoil={start:performance.now(),power:u.w};
+}
+function settlePull(){
+ recoil=null;
+ if(uniforms.tug.value.w!==0){uniforms.tug.value.w=0;dirty=true}
+}
+function updatePull(now){
+ if(!recoil)return;
+ let t=Math.max(0,(now-recoil.start)*.001);
+ if(t>.306)return settlePull();
+ uniforms.tug.value.w=recoil.power*Math.exp(-14.*t)*(.63+.37*Math.cos(35*t));
+ dirty=true
+}
 function sockPick(){
- const hit=ray.intersectObject(core,false)[0];
+ const hit=intersectKnit();
  if(!hit||hit.face.normal.dot(ray.ray.direction)>0.)return null;
- const n=(hit.normal||hit.face.normal).clone().normalize();
+ let n=(hit.normal||hit.face.normal).clone().normalize();
  const q=hit.point;
  const pieces=[];
- for(let layer of hosiery){
-   let pos=layer.p,list=[];
+ let snagged=0;
+ for(const layer of hosiery){
+   let pos=layer.p,list=[],dd=layer.mark.array;
    for(let i=0,j=0;i<pos.length;i+=3,j++){
-      if(pos[i]*q.x<=0.||Math.abs(pos[i+1]-q.y)>18.8)continue;
+      if(pos[i]*q.x<=0.||Math.abs(pos[i+1]-q.y)>20.5)continue;
       const x=pos[i]-q.x,y=pos[i+1]-q.y,z=pos[i+2]-q.z;
-      if(x*x+y*y+z*z<354)list.push(j)
+      let d=x*x+y*y+z*z;
+      if(d>420.25)continue;
+      list.push(j);
+      if(layer.mesh===core&&d<.51&&dd[j]>.26)snagged=Math.max(snagged,dd[j])
    }
    if(list.length)pieces.push({layer,indices:new Uint32Array(list)})
  }
- return {kind:'hose',norm:n,pt:q,peak:0,pieces}
+ settlePull();
+ uniforms.tug.value.set(q.x,q.y,q.z,0);
+ uniforms.anchorNormal.value.copy(n);
+ return {kind:'hose',norm:n,pt:q,peak:0,pieces,broken:false,reopen:snagged>.31,threshold:snagged>.31?1.54:2.24}
 }
 function snag(a,dx,dy){
- let radius=Math.hypot(dx,dy);
- if(radius<.58||radius<a.peak)return;
- a.peak=radius;
+ const radius=Math.hypot(dx,dy);
+ if(a.broken&&radius<a.peak+.026)return;
  let d=new THREE.Vector3(dx,dy,0).applyQuaternion(camera.quaternion);
- d.addScaledVector(a.norm,-d.dot(a.norm));if(d.length()<.01)return;d.normalize();
- let n=a.norm,b=new THREE.Vector3().crossVectors(n,d).normalize();
- let length=Math.min(13.6,.88*(radius-.58)),width=Math.min(3.44,.34+.254*(radius-.58)),depthLimit=Math.min(3.2,1.4+width*.62);
- for(const {layer,indices} of a.pieces){
-  const {mark,p}=layer,arr=mark.array;
-  for(let j of indices){
-   let i=j*3;
-   let x=p[i]-a.pt.x,y=p[i+1]-a.pt.y,z=p[i+2]-a.pt.z;
-   let deep=Math.abs(x*n.x+y*n.y+z*n.z);if(deep>depthLimit)continue;
-   let u=x*d.x+y*d.y+z*d.z,v=x*b.x+y*b.y+z*b.z;
-   if(Math.abs(v)>width*1.2+.95||u< -4||u>length+4)continue;
-   let phase=clamp(u/Math.max(.1,length),0,1);
-   let aperture=(.42+.59*Math.pow(Math.max(0,Math.sin(PI*phase)),.74))*width*(1.+.08*Math.sin(1.32*u)+.03*Math.sin(4.2*u));
-   aperture*=1.+.091*Math.sin(1.52*u+.67*v+.36*a.pt.x);
-   let noise=.074*Math.sin(3.52*u+.3*v)+.042*Math.cos(7.4*u-3.75*v)+.038*Math.sin(12.5*v+.39*u);
-   let lat=v+.121*Math.cos(1.86*u)+.068*Math.sin(7.*u+v);
-   let off=Math.max(0,-u,u-length),ex=Math.max(0,deep-.37);
-   let run=Math.min(.12-Math.abs(lat+.16*Math.sin(1.15*u)),1.3+width*.49-off)-.24*ex;
-   let margin=aperture+noise-Math.sqrt(lat*lat+off*off*.64+ex*ex*.29);
-   arr[j]=Math.max(arr[j],Math.min(1,.5+1.38*Math.max(margin,run)));
-   if(arr[j]>.46){
-    const edge=p[i]<0?0:2;
-    runsY.setComponent(edge,Math.min(runsY.getComponent(edge),p[i+1]-2.2));
-    runsY.setComponent(edge+1,Math.max(runsY.getComponent(edge+1),p[i+1]+2.2))
-   }
-  }
-  mark.needsUpdate=true
+ d.addScaledVector(a.norm,-d.dot(a.norm));
+ if(d.length()<.002){if(!a.broken)settlePull();return}
+ d.normalize();
+ if(!a.broken){
+    uniforms.tugAxis.value.copy(d);
+    if(radius<a.threshold){
+       uniforms.tug.value.w=clamp((radius-.07)/(a.threshold-.07),0,1);
+       dirty=true;return
+    }
+    // Preserve previously committed damage. A new contour is evaluated from
+    // this grip's initial state for each frame, independent of event rate.
+    a.broken=true;
+    for(const item of a.pieces){
+     const {layer,indices}=item, old=layer.mark.array, slack=layer.loose?.array;
+     item.prior=new Float32Array(indices.length);
+     item.relaxed=slack?new Uint8Array(indices.length):null;
+     for(let k=0;k<indices.length;k++){
+      item.prior[k]=old[indices[k]];
+      if(slack)item.relaxed[k]=slack[indices[k]]
+     }
+    }
+    uniforms.tug.value.w=.64;
+    endPull()
  }
- legs.visible=true;dirty=true
+ a.peak=radius;
+ const n=a.norm,b=new THREE.Vector3().crossVectors(n,d).normalize();
+ const drag=radius-a.threshold;
+ const length=Math.min(14.25,.91*(drag+.72))+(a.reopen ? .69 : 0.);
+ const width=Math.min(3.35,.285+.219*drag)*(a.reopen?1.26:1.);
+ const depthLimit=Math.min(3.32,1.56+width*.63);
+ const seed=a.pt.x*.731+a.pt.y*.32-a.pt.z*.51;
+ // A real ladder propagates along the length of the tube, even after a transverse pull.
+ const stalk=new THREE.Vector3(0,1,0);
+ if(a.pt.y<-46.)stalk.set(0,1.-smooth((-a.pt.y-46.)/7.),-smooth((-a.pt.y-46.)/7.));
+ stalk.addScaledVector(n,-stalk.dot(n));
+ if(stalk.length()<.19)stalk.copy(d);
+ stalk.normalize();
+ const cross=new THREE.Vector3().crossVectors(n,stalk).normalize();
+ const stem=stalk.dot(d),tiltX=cross.dot(d);
+ const lo=length*.46;
+ const runLen=.83+Math.min(3.64,width*.97+.046*length);
+ const bias=Math.sin(seed*2.1+.44*length);
+ const hiReach=runLen*(.964+.347*bias);
+ const lowReach=runLen*(.902-.31*bias);
+ const limit=width+1.32+Math.max(hiReach,lowReach);
+ for(const {layer,indices,prior,relaxed} of a.pieces){
+  const {mark,p,loose}=layer,arr=mark.array;
+  let minY=99,maxY=-99,changed=false;
+  for(let k=0;k<indices.length;k++){
+   const j=indices[k],i=j*3;
+   if(arr[j]!==prior[k]){arr[j]=prior[k];changed=true}
+   if(loose&&loose.array[j]!==relaxed[k]){loose.array[j]=relaxed[k];changed=true}
+   let x=p[i]-a.pt.x,y=p[i+1]-a.pt.y,z=p[i+2]-a.pt.z;
+   let deep=Math.abs(x*n.x+y*n.y+z*n.z);if(deep>depthLimit+.87)continue;
+   let u=x*d.x+y*d.y+z*d.z,v=x*b.x+y*b.y+z*b.z;
+   if(Math.abs(v)>limit||u< -limit||u>length+limit)continue;
+   const ex=Math.max(0,deep-.33);
+   const phase=clamp(u/length,0,1);
+   const bulb=Math.pow(Math.max(0,Math.sin(PI*phase)),.64);
+   const waves=.98+.08*Math.sin(1.46*u+seed)+.055*Math.sin(3.07*u+1.03*seed);
+   let aperture=(.127+.92*bulb)*width*waves*(1.+.104*Math.sin(1.36*u+.54*v+.68*seed));
+   const rim=.042*Math.sin(4.67*u+.35*v+seed)+.024*Math.cos(7.36*u-4.5*v)+.017*Math.sin(8.3*v+u);
+   const lat=v+.084*Math.cos(1.58*u+seed)+.051*Math.sin(3.15*u+v+.59*seed)+width*.081*Math.sin(4.14*phase+seed);
+   const off=Math.max(0,-u,u-length);
+   let margin=aperture+rim-Math.sqrt(lat*lat+off*off*.59+ex*ex*.25);
+   margin=Math.min(margin,(depthLimit-deep)*.71);
+   const seam=Math.min((.077+.048*width)*(1.-smooth(off/(.58+.34*width)))-Math.abs(lat+.039*Math.sin(1.05*u)),.31+width*.317-off)-.18*ex;
+   const val=clamp(.5+.66*Math.max(margin,seam),0,1);
+   let fray=0;
+   if(loose&&deep<depthLimit+.8){
+    // Use two asymmetric pulled wales per end. Common rest-space phase keeps
+    // ladder widths stable across UV seams and camera moves.
+    let l=x*stalk.x+y*stalk.y+z*stalk.z-lo*stem;
+    let w=x*cross.x+y*cross.y+z*cross.z-lo*tiltX;
+    let sign=l>=0?1:-1;
+    let dist=Math.max(0,Math.abs(l)-(.49*length*Math.abs(stem)+.74*width*Math.abs(tiltX)));
+    let h=1.-smooth(dist/(sign>0?hiReach:lowReach));
+    let center=width*(.147*Math.sin(seed*2.+sign*3.78)+.056*sign)+.141*length*tiltX*sign;
+    let path=w-center+.072*Math.sin(.96*l+seed)+.026*Math.sin(2.7*l);
+    let slip=.907+.093*Math.sin(3.35*l+seed)+.051*Math.sin(8.3*l+seed*.8);
+    let weak=clamp(1.-Math.abs(path)/((.125+.104*h+.012*width)*slip),0,1);
+    let twin=clamp(1.-Math.abs(path+.347*sign+.074*Math.sin(1.47*l+seed))/.151,0,1);
+    let slim=clamp(1.-Math.abs(lat)/(.165+.08*h),0,1);
+    let tail=clamp(1.-off/(.82+(sign>0?hiReach:lowReach)*.59),0,1);
+    fray=Math.max(h*Math.max(weak*(.96+.185*slip),twin*(.54-.079*sign)),tail*slim*.681);
+    fray=clamp(fray*(1.-smooth((deep-.58)/(depthLimit+.22))),0,1);
+    if(fray*255>loose.array[j]){loose.array[j]=Math.round(fray*255);changed=true}
+   }
+   if(val>arr[j]){arr[j]=val;changed=true}
+   if(val>.014||fray>.012){minY=Math.min(minY,p[i+1]);maxY=Math.max(maxY,p[i+1])}
+  }
+  if(minY<=maxY){
+    const edge=a.pt.x<0?0:2;
+    runsY.setComponent(edge,Math.min(runsY.getComponent(edge),minY-2.18));
+    runsY.setComponent(edge+1,Math.max(runsY.getComponent(edge+1),maxY+2.18))
+  }
+  if(changed){mark.needsUpdate=true;if(loose)loose.needsUpdate=true}
+ }
+ dirty=true
 }
 function repair(){
- for(const layer of hosiery){layer.mark.array.fill(0);layer.mark.needsUpdate=true}
- runsY.set(99,-99,99,-99);legs.visible=false;dirty=true
+ clearYarns();settlePull();
+ for(const layer of hosiery){
+   layer.mark.array.fill(0);layer.mark.needsUpdate=true;
+   if(layer.loose){layer.loose.array.fill(0);layer.loose.needsUpdate=true}
+ }
+ runsY.set(99,-99,99,-99);dirty=true
 }
+
 function pick(e){let r=host.getBoundingClientRect();pt.x=(e.clientX-r.left)/r.width*2-1;pt.y=1-2*(e.clientY-r.top)/r.height;ray.setFromCamera(pt,camera);
  let hit=ray.intersectObject(cloth,false).find(h=>{
  const x=h.uv.x*384,y=h.uv.y*125,i=Math.min(383,x|0),j=Math.min(124,y|0);
@@ -1077,7 +1491,7 @@ function alignView(){
  if(center<-.00001)target.y=Math.max(-43,target.y+center/Math.cos(tilt))
 }
 function pinch(){let [a,b]=[...fingers.values()];return {r:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
-function end(){if(active?.kind==='grip')releaseFold();active=null}
+function end(){if(active?.kind==='grip')releaseFold();if(active?.kind==='hose'){if(!active.broken)endPull();else tieYarns()}active=null}
 host.onpointerdown=e=>{
  e.preventDefault();host.setPointerCapture(e.pointerId);fingers.set(e.pointerId,touch(e));
  if(fingers.size>1){end();active={kind:'pinch',...pinch()};return}
@@ -1096,7 +1510,7 @@ host.onpointerup=host.onpointercancel=host.onlostpointercapture=e=>{if(fingers.d
 host.oncontextmenu=e=>e.preventDefault();
 host.onwheel=e=>{e.preventDefault();alignView();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.89,3.85);aim()};
 function choose(m){end();mode=m;for(let id of ['grip','tear'])$(id).setAttribute('aria-pressed',id===m);
- $('hint').textContent=m==='grip'?'上拖掀裙　·　拖空白旋转　·　双指缩放':'拖动丝袜或裙摆　·　可多处撕裂'}
+ $('hint').textContent=m==='grip'?'上拖掀裙　·　拖空白旋转　·　双指缩放':'轻拉回弹　·　用力撕开　·　拖空白旋转'}
 $('grip').onclick=()=>choose('grip');$('tear').onclick=()=>choose('tear');
 function bandScale(){return Math.min(3.43,Math.max(117*host.clientWidth/Math.max(1,host.clientHeight),55.3)/35.1)}
 function center(){
@@ -1110,7 +1524,7 @@ $('focus').onclick=()=>{focus=focus?0:1;center()};
 function reset(){end();repair();sim=null;fingers.clear();slit.array.fill(-2);reform();focus=0;yaw=.143;tilt=.073;choose('grip');center()}
 $('reset').onclick=reset;onkeydown=e=>{if(e.key.toLowerCase()==='r')reset()};
 let lastDraw=-1,rapid=0,coasting=false;
-function render(now){if(sim)folds(now);
+function render(now){if(sim)folds(now);if(recoil)updatePull(now);
  if(dirty){
   let delta=now-lastDraw;
   rapid=(delta>29&&delta<140&&lastDraw>0)?rapid+1:0;
