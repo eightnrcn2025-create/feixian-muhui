@@ -36,14 +36,18 @@ aside{text-align:center;font-size:12px;color:#544e49;margin:0 0 13px;letter-spac
 #status b{font:500 28px/1.3 "Songti SC",serif;letter-spacing:.16em}
 #status em{font-size:22px}
 #status .rail{height:3px;width:min(240px,80%);background:#725b491d;border-radius:4px;overflow:hidden;margin:27px 0 14px}
-#meter{display:block;height:100%;transform-origin:left;transform:scaleX(0);transition:transform .19s linear;background:#8c463b}
+#meter,#detail-bar{display:block;height:100%;transform-origin:left;transform:scaleX(0);transition:transform .19s linear;background:#8c463b}
 #phase,#amount{font:13px/1.7 system-ui;color:#64564e;letter-spacing:.04em}
 #amount{font-size:12px;font-variant-numeric:tabular-nums}
-#resume{padding:10px 22px;border-radius:28px;background:#352f2a;color:#fffaf4;margin-top:20px}
-#resume[hidden]{display:none}
+#resume,#detail-retry{padding:10px 22px;border-radius:28px;background:#352f2a;color:#fffaf4;margin-top:20px}
+#detail-bar{pointer-events:none;position:absolute;z-index:1;left:0;top:0;height:2px;width:100%;opacity:.6}
+#detail-retry{position:absolute;z-index:12;top:max(82px,calc(env(safe-area-inset-top) + 78px));right:12px;margin:0;font-size:12px;background:#fffaf4f2;color:#763a30;border:1px solid #69412c32}
+#resume[hidden],#detail-bar[hidden],#detail-retry[hidden]{display:none}
+body[data-stream=pending] header small{font-variant-numeric:tabular-nums}
+@media(orientation:landscape) and (max-height:600px){#detail-retry{top:8px}}
 </style><link rel="icon" href="data:,"></head><body>
 <header><div><strong>绯线</strong><em>01</em><small>暮灰　/　窗光　·　灰格压褶</small></div><div class="lens"><button type="button" id="cuff" aria-pressed="false" aria-label="袜口特写"><svg viewBox="0 0 24 24"><path d="M4 5.5c5 2.1 11 2.1 16 0l-1 5a26 26 0 0 1-14 0zM5 11l1.3 8m12.7-8-1.3 8"/></svg>袜口</button><button id="focus"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/><circle cx="12" cy="12" r="4"/></svg><span>近看</span></button></div></header>
-<main id="stage"><div id="status" role="status"><b>暮灰 <em>01</em></b><div class="rail"><i id="meter"></i></div><span id="phase">正在载入原画质场景</span><span id="amount">0 / 224.7 MB</span><button id="resume" hidden>重新载入</button><noscript>请用启用 JavaScript 的浏览器打开</noscript></div></main>
+<main id="stage"><div id="status" role="status"><b>暮灰 <em>01</em></b><div class="rail"><i id="meter"></i></div><span id="phase">正在准备场景…</span><span id="amount">0.0 / 6.2 MB</span><button id="resume" hidden>重新载入</button><noscript>请用启用 JavaScript 的浏览器打开</noscript></div><i id="detail-bar" aria-hidden="true" hidden></i></main><button type="button" id="detail-retry" hidden>继续加载原画</button>
 <footer><aside id="hint">拖空白旋转　·　双指缩放　·　选撕裂可撕袜</aside>
 <nav><button id="grip" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M8 11V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6q0 7-7 7h-2q-3 0-5-4l-3-5q0-3 3-1l2 2Z"/></svg>掀裙</button>
 <button id="tear" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 3H3v18h6l4-7-5-2 6-9h7v18h-6M15 9l2 2-1 2"/></svg>撕裂</button>
@@ -80,31 +84,46 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script><script>
 const $=x=>document.getElementById(x), host=$('stage'),PI=Math.PI,clamp=(x,m,M)=>Math.min(M,Math.max(m,x)),smooth=x=>(x=clamp(x,0,1),x*x*(3-2*x));
 const geometrySpec=[["waist", 167866, 296064], ["steel", 2004, 3900], ["skin", 243621, 486832], ["skirt", 48510, 96000], ["knit", 417882, 831488], ["rose", 116164, 231424], ["trim", 66608, 132600], ["swim", 288314, 572336]];
-const catalog={"contact":["m01-325acd369822.bin",1253646,"325acd3698224ccdacb64b664abe6df021d167036e5efabb8f8913ce012e1270"],"twill":["m02-38131850fd56.bin",8582335,"38131850fd5603d7c2ba73e2a504327de4913e78f6e2e3cf850f615160bd90ea"],"loops":["m03-00b59db42bc4.bin",3360608,"00b59db42bc4f700e1f2252155d398c8cab9517c052f8b641d903425598f8e55"],"grain":["m04-23f8f65ddc55.bin",3865959,"23f8f65ddc55ac7622da27727ac730fd62cc1f4ecec911b728329621dcea5722"],"ribbon":["m05-d8eabbd7b1f5.bin",972847,"d8eabbd7b1f515606c767bc419441fda21ccc1dc781c5d6fd77232482b90e0f0"],"waist":["m06-c13a87d4cf32.bin",8924480,"c13a87d4cf329a201167ec5e0941e28c25750d383d84887b3fb283ccb4c63be6"],"steel":["m07-21a7420eb13e.bin",110928,"21a7420eb13e47871f5d2c4156915911ab017fac2612abe5d37085f04aef42e9"],"skin":["m08-d0521f523a9e.bin",13637856,"d0521f523a9e50b2dbd8318a48fdeec933a0c0963d89e631ff919c6216960f45"],"skirt":["m09-3033c9291a0b.bin",2704320,"3033c9291a0b48caf90d76c9907456ffa9ef0d5e05b21e1adc142dc8cb93ed39"],"knit":["m10-d5ac7ab9df36.bin",23350080,"d5ac7ab9df3653d1abcd7f8355cf02ad688667f1d4b08b426668370e41ce4d2c"],"rose":["m11-2eb3a9cb3bd3.bin",6494336,"2eb3a9cb3bd320256460e02f7c9b8ae52bb0d1059930864f3bce474b717019ff"],"trim":["m12-e11453afe8d9.bin",3722656,"e11453afe8d985c7fcc267ef8449955e6853b6d05e3848e6ef3d8ad0b5f540c3"],"swim":["m13-0c686b6c5e05.bin",16094080,"0c686b6c5e05410fff51efdb9b8548bc2a41fd801496b5fffc26ce8a33a90a1f"],"L0":["m14-5a7e3eb83a0a.bin",7340032,"5a7e3eb83a0af62fc84f17b80ca7bfc56c18f6fb4b6c89dedafd801cc87fcdbe"],"L1":["m15-fdaf474ff08a.bin",7340032,"fdaf474ff08a0169b0a29cfef9ba43e168fb72ef59bed821a3ea2668ca2338bf"],"L2":["m16-8f11c03035cc.bin",7340032,"8f11c03035cceceaa90850faf716d2e18d0e0dea9228307c2d32dfcd785dbc42"],"L3":["m17-4de5fccfed76.bin",7340032,"4de5fccfed765bc6aa0d05f6d916c8194824b399f544c009f3b99405b9bb1ab6"],"L4":["m18-48d76c48f28c.bin",7340032,"48d76c48f28c7d1194cfd0d85aecd4dc41c09c7fdabf09238045a1b27e4b65b3"],"L5":["m19-ae2fd3cd3090.bin",7340032,"ae2fd3cd3090da0f7ab1de71dcab1043b5ab00c199ebf04800ab7b81e0fc554b"],"L6":["m20-b18868c6d129.bin",7340032,"b18868c6d129f9f1d92cef8f0e5568689330865015aae0db86914be2704e21de"],"L7":["m21-dea07a500e58.bin",7340032,"dea07a500e58ed2fb1c6abf4c1eb668319f58c968a012253a978d8b8378e521f"],"A0":["m22-3094bc463d63.bin",4194304,"3094bc463d63802a2cd89d218efad236473168575c3889be358732c8a50e779e"],"A1":["m23-2b0547f55ca0.bin",4194304,"2b0547f55ca07fe460b94c4d0ee3ff21ff0672fab588786af4b88f53d1c4128d"],"A2":["m24-f51cc1d5c283.bin",4194304,"f51cc1d5c283d79e3bfaa1560b798d338d115a6e44d4d0ea9cc182459bae6ddf"],"A3":["m25-b3ff56b07356.bin",4194304,"b3ff56b07356ab7ecc7b606f61ea60224b3a36db962737e5da45ab47e8ed280b"],"A4":["m26-4a32fc320f90.bin",4194304,"4a32fc320f901f9630540c3cf4f714c57ecce2bd6438be377c5c30f78235a94c"],"A5":["m27-2b7ad7bcaad7.bin",4194304,"2b7ad7bcaad7872a41953a30df7294a1a386c34e6182cbbdc425be9936679e5f"],"A6":["m28-8c74bf394daa.bin",4194304,"8c74bf394daad6385a11dbfed42779d1240ca5aeed3ca57805740d2719a40c4a"],"A7":["m29-b8d36c85f2e7.bin",4194304,"b8d36c85f2e7a71a825d3225900e064b30f1bb99cdfe53dcc0beb4d91a20bf94"],"F0":["m30-d2074e0729ca.bin",4915200,"d2074e0729ca10a092111a5b3bee06f3b0511c8f6d820dd706ad94988e7ec40f"],"F1":["m31-389b6d86a442.bin",4915200,"389b6d86a44274b4829f7de3b642b2a3c29b3f5f12040f94c657c05cae78c672"],"F2":["m32-a6f1b791ccc3.bin",4915200,"a6f1b791ccc3f0465b2d00fd2c6c6d512c085e73467ad2094626e6f598db0bd6"],"F3":["m33-392831363fa8.bin",4915200,"392831363fa8ccb7b25ede22de35173d9ee17f658eec6a2045b5aba39e8601ef"],"F4":["m34-bd70259ffc50.bin",4915200,"bd70259ffc509d026207229921b8201667dd9f0cd5c615baaa1c52092275e99a"],"F5":["m35-5e54aad5c7cc.bin",4915200,"5e54aad5c7ccad29de110de7124b172a4fe4eb7f37e182afac53ea277679a360"],"F6":["m36-0cd6d0c8d553.bin",4915200,"0cd6d0c8d553a77ff5602acfc437108516a7b92a015c4c2c981fca7be9232984"],"F7":["m37-a82b1d64d737.bin",4915200,"a82b1d64d7373bb65cc74428bf4dc049ae96baee2d2fe109835a8175b475d02b"]};
-const statusNode=$('status');
-const meter=$('meter'),caption=$('phase'),amount=$('amount'),retryLoad=$('resume');
-const totalBytes=Object.values(catalog).reduce((s,v)=>s+v[1],0);
-const loadOrder=['twill','loops','grain','ribbon',...['L','A','F'].flatMap(id=>Array.from({length:8},(_,i)=>id+i)),...geometrySpec.flatMap(e=>e[0]==='knit'?['knit','contact']:[e[0]])];
-const counts=Object.create(null);
-let loadedCount=0,waiting=new Map(),queued=0;
-let canCache=true;
+const catalog={"contact":["m01-325acd369822.bin",1253646,"325acd3698224ccdacb64b664abe6df021d167036e5efabb8f8913ce012e1270"],"twill":["m02-38131850fd56.bin",8582335,"38131850fd5603d7c2ba73e2a504327de4913e78f6e2e3cf850f615160bd90ea"],"loops":["m03-00b59db42bc4.bin",3360608,"00b59db42bc4f700e1f2252155d398c8cab9517c052f8b641d903425598f8e55"],"grain":["m04-23f8f65ddc55.bin",3865959,"23f8f65ddc55ac7622da27727ac730fd62cc1f4ecec911b728329621dcea5722"],"ribbon":["m05-d8eabbd7b1f5.bin",972847,"d8eabbd7b1f515606c767bc419441fda21ccc1dc781c5d6fd77232482b90e0f0"],"waist":["m06-c13a87d4cf32.bin",8924480,"c13a87d4cf329a201167ec5e0941e28c25750d383d84887b3fb283ccb4c63be6"],"steel":["m07-21a7420eb13e.bin",110928,"21a7420eb13e47871f5d2c4156915911ab017fac2612abe5d37085f04aef42e9"],"skin":["m08-d0521f523a9e.bin",13637856,"d0521f523a9e50b2dbd8318a48fdeec933a0c0963d89e631ff919c6216960f45"],"skirt":["m09-3033c9291a0b.bin",2704320,"3033c9291a0b48caf90d76c9907456ffa9ef0d5e05b21e1adc142dc8cb93ed39"],"knit":["m10-d5ac7ab9df36.bin",23350080,"d5ac7ab9df3653d1abcd7f8355cf02ad688667f1d4b08b426668370e41ce4d2c"],"rose":["m11-2eb3a9cb3bd3.bin",6494336,"2eb3a9cb3bd320256460e02f7c9b8ae52bb0d1059930864f3bce474b717019ff"],"trim":["m12-e11453afe8d9.bin",3722656,"e11453afe8d985c7fcc267ef8449955e6853b6d05e3848e6ef3d8ad0b5f540c3"],"swim":["m13-0c686b6c5e05.bin",16094080,"0c686b6c5e05410fff51efdb9b8548bc2a41fd801496b5fffc26ce8a33a90a1f"],"L0":["m14-5a7e3eb83a0a.bin",7340032,"5a7e3eb83a0af62fc84f17b80ca7bfc56c18f6fb4b6c89dedafd801cc87fcdbe"],"L1":["m15-fdaf474ff08a.bin",7340032,"fdaf474ff08a0169b0a29cfef9ba43e168fb72ef59bed821a3ea2668ca2338bf"],"L2":["m16-8f11c03035cc.bin",7340032,"8f11c03035cceceaa90850faf716d2e18d0e0dea9228307c2d32dfcd785dbc42"],"L3":["m17-4de5fccfed76.bin",7340032,"4de5fccfed765bc6aa0d05f6d916c8194824b399f544c009f3b99405b9bb1ab6"],"L4":["m18-48d76c48f28c.bin",7340032,"48d76c48f28c7d1194cfd0d85aecd4dc41c09c7fdabf09238045a1b27e4b65b3"],"L5":["m19-ae2fd3cd3090.bin",7340032,"ae2fd3cd3090da0f7ab1de71dcab1043b5ab00c199ebf04800ab7b81e0fc554b"],"L6":["m20-b18868c6d129.bin",7340032,"b18868c6d129f9f1d92cef8f0e5568689330865015aae0db86914be2704e21de"],"L7":["m21-dea07a500e58.bin",7340032,"dea07a500e58ed2fb1c6abf4c1eb668319f58c968a012253a978d8b8378e521f"],"A0":["m22-3094bc463d63.bin",4194304,"3094bc463d63802a2cd89d218efad236473168575c3889be358732c8a50e779e"],"A1":["m23-2b0547f55ca0.bin",4194304,"2b0547f55ca07fe460b94c4d0ee3ff21ff0672fab588786af4b88f53d1c4128d"],"A2":["m24-f51cc1d5c283.bin",4194304,"f51cc1d5c283d79e3bfaa1560b798d338d115a6e44d4d0ea9cc182459bae6ddf"],"A3":["m25-b3ff56b07356.bin",4194304,"b3ff56b07356ab7ecc7b606f61ea60224b3a36db962737e5da45ab47e8ed280b"],"A4":["m26-4a32fc320f90.bin",4194304,"4a32fc320f901f9630540c3cf4f714c57ecce2bd6438be377c5c30f78235a94c"],"A5":["m27-2b7ad7bcaad7.bin",4194304,"2b7ad7bcaad7872a41953a30df7294a1a386c34e6182cbbdc425be9936679e5f"],"A6":["m28-8c74bf394daa.bin",4194304,"8c74bf394daad6385a11dbfed42779d1240ca5aeed3ca57805740d2719a40c4a"],"A7":["m29-b8d36c85f2e7.bin",4194304,"b8d36c85f2e7a71a825d3225900e064b30f1bb99cdfe53dcc0beb4d91a20bf94"],"F0":["m30-d2074e0729ca.bin",4915200,"d2074e0729ca10a092111a5b3bee06f3b0511c8f6d820dd706ad94988e7ec40f"],"F1":["m31-389b6d86a442.bin",4915200,"389b6d86a44274b4829f7de3b642b2a3c29b3f5f12040f94c657c05cae78c672"],"F2":["m32-a6f1b791ccc3.bin",4915200,"a6f1b791ccc3f0465b2d00fd2c6c6d512c085e73467ad2094626e6f598db0bd6"],"F3":["m33-392831363fa8.bin",4915200,"392831363fa8ccb7b25ede22de35173d9ee17f658eec6a2045b5aba39e8601ef"],"F4":["m34-bd70259ffc50.bin",4915200,"bd70259ffc509d026207229921b8201667dd9f0cd5c615baaa1c52092275e99a"],"F5":["m35-5e54aad5c7cc.bin",4915200,"5e54aad5c7ccad29de110de7124b172a4fe4eb7f37e182afac53ea277679a360"],"F6":["m36-0cd6d0c8d553.bin",4915200,"0cd6d0c8d553a77ff5602acfc437108516a7b92a015c4c2c981fca7be9232984"],"F7":["m37-a82b1d64d737.bin",4915200,"a82b1d64d7373bb65cc74428bf4dc049ae96baee2d2fe109835a8175b475d02b"]},transport={"twill":["m02-38131850fd56.bin",8582335,"38131850fd5603d7c2ba73e2a504327de4913e78f6e2e3cf850f615160bd90ea"],"loops":["m03-00b59db42bc4.bin",3360608,"00b59db42bc4f700e1f2252155d398c8cab9517c052f8b641d903425598f8e55"],"grain":["m04-23f8f65ddc55.bin",3865959,"23f8f65ddc55ac7622da27727ac730fd62cc1f4ecec911b728329621dcea5722"],"ribbon":["m05-d8eabbd7b1f5.bin",972847,"d8eabbd7b1f515606c767bc419441fda21ccc1dc781c5d6fd77232482b90e0f0"],"mips":["q01-d5b632a5366e.bin",2213025,"d5b632a5366e31a1f21d6a49dfbb9b7d81efcb27214f476e7ee5cb389a82ad8f"],"fixed":["q02-1738e8ca816f.bin",610632,"1738e8ca816fb1f1671ab09b7f29d97b6b25f6d38b3c260df935de42094c49ef"],"frame":["q03-70105a0ff6c1.bin",1775673,"70105a0ff6c174145bebe33e7698c54f8683530ce167ece2505d6a619e4e7315"],"cloth":["q04-075aba34e009.bin",1609391,"075aba34e009dc9da13b6925b9275cf15bfc3f016714c5fd199ad8f4556baa3c"],"body":["q05-7894743d0cb2.bin",3385300,"7894743d0cb2e03203a707db0dbf9ba89b1c0528c83674bdc1ea1ec8c954020f"],"surface":["q06-d806a13ff77e.bin",4786069,"d806a13ff77e9660494cce917a3aac939b6a4ad320fd3cb511bb66fd602a53fe"],"seams":["q07-553990f6591d.bin",2177409,"553990f6591d9835e3474335e5395bcb849bb457eb746a298019bd0d9b8a3534"],"lining":["q08-989d1a680e24.bin",3285421,"989d1a680e2425a379f4234646e9a823cbd9608e93e7221970406bcedc03bf26"],"window0":["q09-1789f3165cb5.bin",4205255,"1789f3165cb5a9c7f03855ca7336bb23f3966ec2e26ab7092eb0dec3c4f8f0a7"],"window1":["q10-254053b15bc6.bin",3599816,"254053b15bc641a440d1ad9d5bebdd0139cdd80cbfe18dfb4dfefaaca7de8a80"],"window2":["q11-7d3ea51df8f3.bin",3500554,"7d3ea51df8f30985982e282497edc73b894c68e935f65789af551523ac163b29"],"window3":["q12-ec4ab5d2fd97.bin",4040223,"ec4ab5d2fd974488c4bf3ccd8efa1a60cc44a96a34ce6c9da33fb3695c9ea9b5"]},delivery={"plan":{"mips":[{"k":"twill","op":"tile","off":0,"size":585421,"bytes":585421},{"k":"loops","op":"tile","off":585421,"size":201104,"bytes":201104},{"k":"grain","op":"tile","off":786525,"size":207896,"bytes":207896},{"k":"ribbon","op":"tile","off":994421,"size":75158,"bytes":75158},{"k":"L0","op":"atlasMip","off":1069579,"size":65428,"bytes":458752,"w":256,"h":448,"mode":1188},{"k":"L1","op":"atlasMip","off":1135007,"size":51506,"bytes":458752,"w":256,"h":448,"mode":1188},{"k":"L2","op":"atlasMip","off":1186513,"size":57384,"bytes":458752,"w":256,"h":448,"mode":1316},{"k":"L3","op":"atlasMip","off":1243897,"size":65345,"bytes":458752,"w":256,"h":448,"mode":1316},{"k":"L4","op":"atlasMip","off":1309242,"size":62789,"bytes":458752,"w":256,"h":448,"mode":1314},{"k":"L5","op":"atlasMip","off":1372031,"size":51893,"bytes":458752,"w":256,"h":448,"mode":1188},{"k":"L6","op":"atlasMip","off":1423924,"size":61836,"bytes":458752,"w":256,"h":448,"mode":1188},{"k":"L7","op":"atlasMip","off":1485760,"size":69086,"bytes":458752,"w":256,"h":448,"mode":1188},{"k":"A0","op":"atlasMip","off":1554846,"size":54631,"bytes":262144,"w":256,"h":256,"mode":2340},{"k":"A1","op":"atlasMip","off":1609477,"size":43107,"bytes":262144,"w":256,"h":256,"mode":1316},{"k":"A2","op":"atlasMip","off":1652584,"size":38881,"bytes":262144,"w":256,"h":256,"mode":804},{"k":"A3","op":"atlasMip","off":1691465,"size":49914,"bytes":262144,"w":256,"h":256,"mode":804},{"k":"A4","op":"atlasMip","off":1741379,"size":49988,"bytes":262144,"w":256,"h":256,"mode":804},{"k":"A5","op":"atlasMip","off":1791367,"size":41557,"bytes":262144,"w":256,"h":256,"mode":804},{"k":"A6","op":"atlasMip","off":1832924,"size":41236,"bytes":262144,"w":256,"h":256,"mode":1316},{"k":"A7","op":"atlasMip","off":1874160,"size":52723,"bytes":262144,"w":256,"h":256,"mode":1316},{"k":"F0","op":"atlasMip","off":1926883,"size":37956,"bytes":307200,"w":240,"h":320,"mode":1170},{"k":"F1","op":"atlasMip","off":1964839,"size":27120,"bytes":307200,"w":240,"h":320,"mode":1316},{"k":"F2","op":"atlasMip","off":1991959,"size":38584,"bytes":307200,"w":240,"h":320,"mode":1188},{"k":"F3","op":"atlasMip","off":2030543,"size":38712,"bytes":307200,"w":240,"h":320,"mode":1186},{"k":"F4","op":"atlasMip","off":2069255,"size":35935,"bytes":307200,"w":240,"h":320,"mode":1186},{"k":"F5","op":"atlasMip","off":2105190,"size":26489,"bytes":307200,"w":240,"h":320,"mode":1188},{"k":"F6","op":"atlasMip","off":2131679,"size":39941,"bytes":307200,"w":240,"h":320,"mode":2212},{"k":"F7","op":"atlasMip","off":2171620,"size":41405,"bytes":307200,"w":240,"h":320,"mode":1186}],"fixed":[{"k":"steel","op":"raw","off":0,"size":58703,"bytes":110928},{"k":"contact","op":"raw","off":58703,"size":217365,"bytes":1253646},{"k":"penumbra","op":"raw","off":276068,"size":57626,"bytes":1327104,"check":["",1327104,"31db52a5be5e9d783c3d3d5fbe1c43c6c5ec9c5cc5c280df2718b2da4063ee53"]},{"k":"skirt","op":"base","off":333694,"size":67474,"bytes":2704320,"n":48510,"t":96000,"s":6,"l":1},{"k":"skirt","op":"precision","off":401168,"size":209464,"bytes":1552320,"n":48510,"t":96000,"s":6,"l":1}],"frame":[{"k":"skin","op":"base","off":0,"size":1775673,"bytes":13637856,"n":243621,"t":486832,"s":24,"l":24}],"body":[{"k":"skin","op":"precision","off":0,"size":3385300,"bytes":7795872,"n":243621,"t":486832,"s":24,"l":24}],"cloth":[{"k":"knit","op":"base","off":0,"size":828915,"bytes":23350080,"n":417882,"t":831488,"s":24,"l":192},{"k":"rose","op":"base","off":828915,"size":187935,"bytes":6494336,"n":116164,"t":231424,"s":24,"l":192},{"k":"trim","op":"base","off":1016850,"size":175530,"bytes":3722656,"n":66608,"t":132600,"s":6,"l":24},{"k":"swim","op":"base","off":1192380,"size":417011,"bytes":16094080,"n":288314,"t":572336,"s":1,"l":192}],"surface":[{"k":"knit","op":"precision","off":0,"size":4786069,"bytes":13372224,"n":417882,"t":831488,"s":24,"l":192}],"seams":[{"k":"rose","op":"precision","off":0,"size":1370337,"bytes":3717248,"n":116164,"t":231424,"s":24,"l":192},{"k":"trim","op":"precision","off":1370337,"size":807072,"bytes":2131456,"n":66608,"t":132600,"s":6,"l":24}],"lining":[{"k":"swim","op":"precision","off":0,"size":3285421,"bytes":9226048,"n":288314,"t":572336,"s":1,"l":192}],"window0":[{"k":"L0","op":"atlas","off":0,"size":910412,"bytes":7340032,"w":1024,"h":1792,"mode":1194},{"k":"A0","op":"atlas","off":910412,"size":679482,"bytes":4194304,"w":1024,"h":1024,"mode":1133},{"k":"F0","op":"atlas","off":1589894,"size":496705,"bytes":4915200,"w":960,"h":1280,"mode":1194},{"k":"L7","op":"atlas","off":2086599,"size":942902,"bytes":7340032,"w":1024,"h":1792,"mode":1194},{"k":"A7","op":"atlas","off":3029501,"size":651732,"bytes":4194304,"w":1024,"h":1024,"mode":1133},{"k":"F7","op":"atlas","off":3681233,"size":524022,"bytes":4915200,"w":960,"h":1280,"mode":1194}],"window1":[{"k":"L1","op":"atlas","off":0,"size":741446,"bytes":7340032,"w":1024,"h":1792,"mode":1194},{"k":"A1","op":"atlas","off":741446,"size":564387,"bytes":4194304,"w":1024,"h":1024,"mode":1133},{"k":"F1","op":"atlas","off":1305833,"size":382572,"bytes":4915200,"w":960,"h":1280,"mode":1322},{"k":"L6","op":"atlas","off":1688405,"size":855186,"bytes":7340032,"w":1024,"h":1792,"mode":1196},{"k":"A6","op":"atlas","off":2543591,"size":539354,"bytes":4194304,"w":1024,"h":1024,"mode":1132},{"k":"F6","op":"atlas","off":3082945,"size":516871,"bytes":4915200,"w":960,"h":1280,"mode":1194}],"window2":[{"k":"L2","op":"atlas","off":0,"size":812811,"bytes":7340032,"w":1024,"h":1792,"mode":1322},{"k":"A2","op":"atlas","off":812811,"size":508538,"bytes":4194304,"w":1024,"h":1024,"mode":1129},{"k":"F2","op":"atlas","off":1321349,"size":501578,"bytes":4915200,"w":960,"h":1280,"mode":1386},{"k":"L5","op":"atlas","off":1822927,"size":747068,"bytes":7340032,"w":1024,"h":1792,"mode":1194},{"k":"A5","op":"atlas","off":2569995,"size":548743,"bytes":4194304,"w":1024,"h":1024,"mode":2156},{"k":"F5","op":"atlas","off":3118738,"size":381816,"bytes":4915200,"w":960,"h":1280,"mode":1322}],"window3":[{"k":"L3","op":"atlas","off":0,"size":903463,"bytes":7340032,"w":1024,"h":1792,"mode":1322},{"k":"A3","op":"atlas","off":903463,"size":629983,"bytes":4194304,"w":1024,"h":1024,"mode":1133},{"k":"F3","op":"atlas","off":1533446,"size":497601,"bytes":4915200,"w":960,"h":1280,"mode":1194},{"k":"L4","op":"atlas","off":2031047,"size":880546,"bytes":7340032,"w":1024,"h":1792,"mode":1322},{"k":"A4","op":"atlas","off":2911593,"size":647531,"bytes":4194304,"w":1024,"h":1024,"mode":2157},{"k":"F4","op":"atlas","off":3559124,"size":481099,"bytes":4915200,"w":960,"h":1280,"mode":1322}]},"first":["mips","fixed","frame","cloth"],"later":["window0","twill","loops","grain","window1","ribbon","window2","window3","surface","body","seams","lining"],"source":"c6139fc452d89122df6d10ad6c2e36ad012c69261948192904060ec823c7d4b1"};
+const statusNode=$('status'),meter=$('meter'),caption=$('phase'),amount=$('amount'),retryLoad=$('resume');
+const smallTitle=document.querySelector('header small'),titleText=smallTitle.textContent;
+const detailBar=$('detail-bar'),resumeDetail=$('detail-retry');
+const tileIds=['twill','loops','grain','ribbon'];
+const angles=[0,7,1,6,2,5,3,4];
+const loadOrder=[...tileIds,...angles.flatMap(i=>['L'+i,'A'+i,'F'+i]),...geometrySpec.flatMap(([k])=>k==='waist'?[]:k==='knit'?['knit','contact']:[k])];
+const counts=Object.create(null),waiting=new Map(),parts=new Map(),refined=new Set();
+const warmOrder=[...delivery.first.filter(k=>k!=='mips'),...delivery.later];
 const storage=(async()=>{try{return await caches.open('muhui-hq-01')}catch{return null}})();
+const toUrl=entry=>new URL(entry[0],document.baseURI).href;
+const totalOf=(table,keys)=>keys.reduce((n,k)=>n+table[k][1],0);
+let queued=0,canCache=true,compat=false,hot=false,preview=false,lost=false;
+let initialBytes=0,detailBytes=0,headline='',lastDisplay='',loadingDetails=false;
 function report(id,bytes){
  counts[id]=bytes;
  const current=Object.values(counts).reduce((a,b)=>a+b,0);
- meter.style.transform='scaleX('+Math.min(1,current/totalBytes)+')';
- amount.textContent=Math.min(current/1e6,totalBytes/1e6).toFixed(1)+' / '+(totalBytes/1e6).toFixed(1)+' MB';
+ if(loadingDetails){
+  const pct=Math.max(0,Math.min(99,Math.floor(100*(current-initialBytes)/detailBytes)));
+  const text='暮灰　·　原画加载 '+pct+'%';
+  if(text!==lastDisplay){
+   smallTitle.textContent=lastDisplay=text;
+   detailBar.style.transform='scaleX('+pct/100+')'
+  }
+ }else{
+  const text=(current/1e6).toFixed(1)+' / '+(initialBytes/1e6).toFixed(1)+' MB';
+  if(text!==lastDisplay){
+   amount.textContent=lastDisplay=text;meter.style.transform='scaleX('+Math.min(1,current/initialBytes)+')'
+  }
+  if(!lost)caption.textContent=current===initialBytes?'正在准备画面…':headline
+ }
 }
 async function valid(data,entry){
  if(data.byteLength!==entry[1])return false;
  if(!globalThis.crypto?.subtle)return true;
  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
- return Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')===entry[2];
+ return Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')===entry[2]
 }
 async function fetchData(id){
- const entry=catalog[id];
- const url=new URL(entry[0],document.baseURI).href;
- const cache=await storage;
+ const entry=(compat?catalog:transport)[id],url=toUrl(entry),cache=await storage;
  if(cache)try{
   const hit=await cache.match(url);
   if(hit){
@@ -128,78 +147,386 @@ async function fetchData(id){
      const chunk=await reader.read();if(chunk.done)break;
      watch();bytes.set(chunk.value,pos);pos+=chunk.value.length;report(id,pos)
     }
-    if(pos!==bytes.length)throw Error('Partial download');
-   }else{bytes=new Uint8Array(await response.arrayBuffer())}
+    if(pos!==bytes.length)throw Error('Incomplete transfer')
+   }else bytes=new Uint8Array(await response.arrayBuffer());
+   clearTimeout(timeout);
    if(!await valid(bytes,entry))throw Error('Asset mismatch '+id);
    report(id,bytes.length);
    if(cache&&canCache)try{await cache.put(url,new Response(bytes,{headers:{'Content-Type':'application/octet-stream'}}))}catch{canCache=false}
    return bytes
   }catch(error){
-   report(id,0);
+   controller.abort();report(id,0);
    if(n===3)throw error;
-   caption.textContent='正在重新连接…';
-   await new Promise(r=>setTimeout(r,850*(1<<n)));
+   if(!loadingDetails&&!lost)caption.textContent='正在重新连接…';
+   await new Promise(r=>setTimeout(r,700*(1<<n)))
   }finally{clearTimeout(timeout)}
  }
+}
+// Stringified into a same-site blob worker. No third-party code or services.
+function decodeThread(){
+ 'use strict';
+ async function valid(data,entry){
+ if(data.byteLength!==entry[1])return false;
+ if(!globalThis.crypto?.subtle)return true;
+ const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+ return Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')===entry[2]
+}
+// One parallelogram predictor per vertex, derived from the original quad order.
+// Connectivity and indexing are never reordered. Signed residuals are lane packed.
+function quadOrder(ix,n){
+ const pv=new Int32Array(n*4),seen=new Uint8Array(n),nb=new Int32Array(n).fill(-1);
+ const q=new Int32Array(4);
+ let off=0,prev=-1;
+ for(let f=0;f<ix.length;f+=6){
+  q[0]=ix[f];q[1]=ix[f+1];q[2]=ix[f+2];q[3]=ix[f+5];
+  if(ix[f]===ix[f+3]&&ix[f+1]===ix[f+5]){q[3]=ix[f+2];q[2]=ix[f+1];q[1]=ix[f+4]}
+  let count=0;
+  for(let j=0;j<4;j++)count+=seen[q[j]];
+  if(count<4){
+   for(let j=0;j<4;j++){
+    let v=q[j];
+    if(seen[v])continue;
+    const a=q[(j+1)&3],b=q[(j+3)&3],c=q[(j+2)&3];
+    let x=prev,y=-1,z=-1;
+    if(seen[a]&&seen[b]&&seen[c]){x=a;y=b;z=c}
+    else if(seen[a]||seen[b]){
+      x=seen[a]?a:b;
+      if(seen[c]&&nb[x]>=0&&nb[x]!==c){y=x;z=nb[x]}
+    }
+    pv[off++]=v;pv[off++]=x;pv[off++]=y;pv[off++]=z;
+    seen[v]=1;prev=v
+   }
+  }
+  for(let j=0;j<4;j++){
+   const v=q[j];
+   nb[v]=q[(j+1)&3]
+  }
+ }
+ for(let i=0;i<n;i++)if(!seen[i]){pv[off++]=i;pv[off++]=prev;pv[off++]=-1;pv[off++]=-1;prev=i}
+ if(off!==n*4)throw Error('Mesh count');
+ return pv
+}
+function geoScale(k){return k<3?1024:k<5?65536:256}
+function unzig(v){return (v>>>1)^-(v&1)}
+function wordAt(b,pos,n){
+ return unzig(b[pos]|b[pos+n]<<8|b[pos+n*2]<<16|b[pos+n*3]<<24)
+}
+function restoreIndex(b,base,len,step,lag,target){
+ for(let i=0;i<len;i++){
+  const p=base+(i%step)*(4*len/step)+(i/step|0);
+  let v=wordAt(b,p,len/step);
+  if(i>=lag)v+=target[i-lag];
+  target[i]=v;
+ }
+}
+function coarseMesh(b,meta){
+ const {n,t,s,l}=meta,len=t*3,raw=new ArrayBuffer(n*32+len*4),ix=new Uint32Array(raw,n*32,len);
+ restoreIndex(b,0,len,s,l,ix);
+ const order=quadOrder(ix,n),q=new Int32Array(n+1),dst=new Float32Array(raw,0,n*8);
+ for(let k=0;k<8;k++){
+  const offset=(len+n*k)*4,scale=geoScale(k);
+  const base=k<3?k:k<5?3*n+k-3:5*n+k-5,step=k>=3&&k<5?2:3;
+  for(let i=0,j=0;i<n;i++,j+=4){
+   const v=order[j],a=order[j+1]+1,c=order[j+2]+1,d=order[j+3]+1;
+   const f=wordAt(b,offset+i,n)+q[a]+q[c]-q[d];
+   q[v+1]=f;dst[base+v*step]=f/scale;
+  }
+ }
+ return new Uint8Array(raw)
+}
+function refineMesh(b,meta,raw){
+ const n=meta.n,dst=new Int32Array(raw.buffer,raw.byteOffset,8*n);
+ for(let k=0;k<8;k++){
+   const base=k<3?k:k<5?3*n+k-3:5*n+k-5,step=k>=3&&k<5?2:3;
+   for(let j=0,i=base;j<n;j++,i+=step)dst[i]+=wordAt(b,k*n*4+j,n)
+ }
+ return raw
+}
+// Each plane holds a filtered byte value. Undo all predictors in integer
+// arithmetic before sending the original four-channel bytes to WebGL.
+function atlasDecode(a,desc){
+ const {w,h,mode}=desc,n=w*h,out=new Uint8Array(4*n);
+ for(let k=0;k<4;k++){
+  let at=k*n;
+  const op=(mode>>(3*k))&7;
+  for(let y=0;y<h;y++){
+   let west=0,nw=0;
+   for(let x=0;x<w;x++,at++){
+    const up=y?a[at-w]:0;
+    let pred;
+    if(op===0)pred=0;
+    else if(op===1)pred=west;
+    else if(op===2)pred=up;
+    else if(op===3)pred=west+up-nw;
+    else if(op===4)pred=nw>=Math.max(west,up)?Math.min(west,up):nw<=Math.min(west,up)?Math.max(west,up):west+up-nw;
+    else pred=(west+up)>>1;
+    a[at]=west=(pred+a[at])&255;nw=up;
+   }
+  }
+ }
+ for(let i=0,j=0;i<n;i++,j+=4){
+  const green=a[n+i];
+  out[j]=a[i]+green;out[j+1]=green;out[j+2]=a[2*n+i]+green;out[j+3]=a[3*n+i];
+ }
+ return out
+}
+
+ const seeds=new Map();
+ async function inflate(chunk,len){
+  const src=new Blob([chunk]).stream().pipeThrough(new DecompressionStream('deflate'));
+  const out=new Uint8Array(await new Response(src).arrayBuffer());
+  if(out.length!==len)throw Error('Invalid uncompressed size');
+  return out
+ }
+ async function unpack(job){
+  const {seq,entries,buffer,hot,checks}=job,blocks={};
+  for(const x of entries){
+   const {op,k,off,size,bytes}=x;
+   const chunk=new Uint8Array(buffer,off,size);
+   if(op==='tile'){blocks[k]=chunk.slice();continue}
+   if(op==='base'){
+    seeds.set(k,{chunk:chunk.slice(),bytes});
+    if(!hot&&k!=='skirt')blocks[k]=coarseMesh(await inflate(chunk,bytes),x);
+    continue
+   }
+   let data;
+   if(op==='precision'){
+    const seed=seeds.get(k);
+    if(!seed)throw Error('Missing base '+k);
+    const mesh=coarseMesh(await inflate(seed.chunk,seed.bytes),x);
+    data=refineMesh(await inflate(chunk,bytes),x,mesh)
+   }else{
+    const a=await inflate(chunk,bytes);
+    if(op==='atlas'||op==='atlasMip')data=atlasDecode(a,x);
+    else if(op==='raw')data=a;
+    else throw Error('Unknown asset encoding')
+   }
+   if(op!=='atlasMip'&&!await valid(data,x.check||checks[k]))throw Error('Decoded data mismatch '+k);
+   blocks[k]=data
+  }
+  self.postMessage({seq,blocks},Object.values(blocks).map(x=>x.buffer))
+ }
+ let chain=Promise.resolve();
+ self.onmessage=e=>{
+  const job=e.data;
+  chain=chain.then(()=>unpack(job)).catch(err=>self.postMessage({seq:job.seq,error:String(err)}))
+ };
+ try{
+  new DecompressionStream('deflate');
+  self.postMessage({ok:typeof Blob.prototype.stream==='function'})
+ }catch{self.postMessage({ok:false})}
+}
+
+let worker=null,lightingWorker=null,serial=0;
+const jobs=new Map();
+function closeDecoder(){
+ worker?.terminate();worker=null;lightingWorker?.terminate();lightingWorker=null;
+ for(const task of jobs.values())task.reject(Error('Decoder unavailable'));
+ jobs.clear()
+}
+async function openDecoder(second=false){
+ if(typeof Worker!=='function'||typeof DecompressionStream!=='function')return false;
+ let url,current;
+ try{
+  url=URL.createObjectURL(new Blob(['(',decodeThread.toString(),')()'],{type:'text/javascript'}));
+  current=new Worker(url);
+  const ready=await new Promise(resolve=>{
+   const t=setTimeout(()=>resolve(false),6500);
+   const done=ok=>{clearTimeout(t);resolve(ok)};
+   current.onerror=e=>{e.preventDefault();done(false);if(current===worker||current===lightingWorker)closeDecoder()};
+   current.onmessage=({data})=>{
+    if('ok' in data){done(data.ok);return}
+    const task=jobs.get(data.seq);jobs.delete(data.seq);
+    if(task)data.error?task.reject(Error(data.error)):task.resolve(data.blocks)
+   }
+  });
+  if(ready){if(second)lightingWorker=current;else worker=current;return true}
+ }catch{}finally{if(url)URL.revokeObjectURL(url)}
+ current?.terminate();return false
+}
+function decode(group,data,seedsOnly=false){
+ const entries=delivery.plan[group];
+ if(!entries)return {[group]:data};
+ const seq=++serial,buffer=data.buffer;
+ return new Promise((resolve,reject)=>{
+  if(!worker)return reject(Error('Worker closed'));
+  jobs.set(seq,{resolve,reject});
+  const target=lightingWorker&&entries[0].op==='atlas'?lightingWorker:worker;
+  target.postMessage({seq,entries,buffer,hot:hot||seedsOnly,checks:catalog},[buffer])
+ })
+}
+async function receive(key){
+ const set=await decode(key,await fetchData(key));
+ for(const [id,data] of Object.entries(set))parts.set(id,data)
+}
+async function prepare(){
+ const cache=await storage;
+ let keys=new Set();
+ if(cache)try{keys=new Set((await cache.keys()).map(r=>r.url))}catch{}
+ const cached=(table,ids)=>ids.every(k=>keys.has(toUrl(table[k])));
+ const oldReady=cached(catalog,loadOrder),newReady=cached(transport,warmOrder);
+ compat=(oldReady&&!newReady)||!await openDecoder();
+ hot=!compat&&newReady;preview=!compat&&!hot;
+ initialBytes=compat?totalOf(catalog,loadOrder):totalOf(transport,hot?warmOrder:delivery.first);
+ detailBytes=totalOf(transport,delivery.later);
+ headline=(hot||compat&&oldReady)?'正在读取已缓存的原画…':preview?'正在载入场景…':'正在载入原画质场景…';
+ report('init',0);
+ if(compat)return;
+ const parallel=hot&&(navigator.hardwareConcurrency||2)>=4&&(navigator.deviceMemory||4)>=4;
+ const helpers=parallel?openDecoder(true):null;
+ await Promise.all(delivery.first.filter(k=>!hot||k!=='mips').map(receive));
+ if(hot){
+  await helpers;
+  ahead('window0');
+  if(lightingWorker)ahead('body')
+ }
+}
+const completeGroups=Object.create(null);
+for(const group of delivery.later){
+ const entries=delivery.plan[group];
+ if(entries)for(const x of entries)completeGroups[x.k]=group;
+ else completeGroups[group]=group
+}
+// One look-ahead batch per decoder only when the full data is already cached.
+const prefetch=new Map(),afterGroup={window0:'window1',window1:'window2',window2:'window3',body:'surface',surface:'seams',seams:'lining'};
+function ahead(group){
+ if(!prefetch.has(group))prefetch.set(group,receive(group).catch(error=>({error})))
+}
+async function collect(group){
+ ahead(group);
+ const result=await prefetch.get(group);prefetch.delete(group);
+ if(result?.error)throw result.error;
+ const next=afterGroup[group];if(next)ahead(next)
 }
 function schedule(){
  while(waiting.size<4&&queued<loadOrder.length){
   const key=loadOrder[queued++];
-  waiting.set(key,fetchData(key).catch(error=>({error})));
+  waiting.set(key,fetchData(key).catch(error=>({error})))
  }
 }
 async function rawblock(id){
- schedule();
- if(!waiting.has(id))throw Error('Unexpected asset '+id);
- const data=await waiting.get(id);
- if(data.error)throw data.error;
- waiting.delete(id);schedule();
- loadedCount++;
- if(loadedCount===loadOrder.length)caption.textContent='正在准备画面…';
- return data;
+ if(compat){
+  schedule();
+  if(!waiting.has(id))throw Error('Unexpected asset '+id);
+  const data=await waiting.get(id);
+  if(data.error)throw data.error;
+  waiting.delete(id);schedule();return data
+ }
+ if(hot&&(prefetch.has(completeGroups[id])||!parts.has(id)))await collect(completeGroups[id]);
+ const data=parts.get(id);
+ if(!data)throw Error('Missing asset '+id);
+ parts.delete(id);return data
+}
+function finish(){
+ if(lost)return;
+ closeDecoder();
+ smallTitle.textContent=titleText;
+ detailBar.hidden=resumeDetail.hidden=true;
+ document.body.dataset.stream='ready';
+ retireReplacedAssets()
+}
+async function installDetails(apply){
+ if(lost)return;
+ loadingDetails=true;lastDisplay='';
+ document.body.dataset.stream='pending';resumeDetail.hidden=true;
+ detailBar.hidden=false;report('init',0);
+ function offerRetry(){
+  if(lost)return;
+  document.body.dataset.stream='error';
+  smallTitle.textContent=titleText;detailBar.hidden=true;resumeDetail.hidden=false;
+  resumeDetail.onclick=()=>installDetails(apply)
+ }
+ // An evicted decoder can be recreated independently of the current scene.
+ // Only restore the compressed predictors needed by unfinished precision batches.
+ if(!worker){
+  try{
+   if(!await openDecoder())return offerRetry();
+   for(const seed of ['frame','cloth']){
+    const required=delivery.plan[seed].some(x=>!refined.has(completeGroups[x.k]));
+    if(required)await decode(seed,await fetchData(seed),true)
+   }
+  }catch{closeDecoder();return offerRetry()}
+ }
+ // Keep at most four compressed downloads and a single unpacked batch in flight.
+ // First-completed delivery avoids stalling all updates behind a slow connection.
+ const todo=delivery.later.filter(k=>!refined.has(k)),pending=new Map();
+ function feed(){
+  while(todo.length&&pending.size<4){
+   const key=todo.shift();
+   pending.set(key,fetchData(key).then(data=>({key,data}),error=>({key,error})))
+  }
+ }
+ feed();
+ while(pending.size&&!lost){
+  const {key,error,data}=await Promise.race(pending.values());
+  pending.delete(key);feed();
+  if(error)continue;
+  try{
+   const set=await decode(key,data);
+   for(const [id,bytes] of Object.entries(set)){
+    if(lost)return;
+    await apply(id,bytes);delete set[id]
+   }
+   refined.add(key)
+  }catch(err){console.warn('Detail batch unavailable',key,err.message)}
+ }
+ if(lost)return;
+ if(refined.size===delivery.later.length){
+  await pause();finish()
+ }else offerRetry()
+}
+function sceneStarted(apply){
+ document.body.dataset.stream=preview?'pending':'ready';
+ statusNode.remove();
+ if(preview)requestAnimationFrame(()=>installDetails(apply));else finish()
 }
 retryLoad.onclick=()=>location.reload();
 function failed(err){
- console.error(err);
+ closeDecoder();console.error(err);
  caption.textContent=err?.message?.includes('WebGL')?'此浏览器无法启动 3D，请使用 Safari 或 Chrome。':'资源加载中断，重试时会复用已缓存的文件。';
- retryLoad.hidden=false;
+ retryLoad.hidden=false
 }
-// Evict only obsolete files from this game's cache after the new scene has started.
 async function retireReplacedAssets(){
  try{
   const cache=await storage;
-  if(!cache||!canCache||loadedCount!==loadOrder.length)return;
-  const keys=await cache.keys();
-  if(keys.length<=loadOrder.length)return;
-  const prefix=new URL('./',document.baseURI).href;
-  const keep=new Set(Object.values(catalog).map(x=>new URL(x[0],document.baseURI).href));
-  const present=new Set(keys.map(q=>q.url));
-  if(Array.from(keep).some(url=>!present.has(url)))return;
+  if(!cache||!canCache)return;
+  const keys=await cache.keys(),prefix=new URL('./',document.baseURI).href;
+  const keep=new Set([...Object.values(catalog),...Object.values(transport)].map(toUrl));
+  const urls=new Set(keys.map(q=>q.url));
+  if(!(compat?loadOrder:warmOrder).every(k=>urls.has(toUrl((compat?catalog:transport)[k]))))return;
   for(const q of keys){
-   if(q.url.startsWith(prefix)&&!keep.has(q.url)&&/^m(?:0[1-9]|[12][0-9]|3[0-7])-[0-9a-f]{12}[.]bin$/.test(q.url.slice(prefix.length)))await cache.delete(q);
+   if(q.url.startsWith(prefix)&&!keep.has(q.url)&&/^(?:m(?:0[1-9]|[12][0-9]|3[0-7])|q(?:0[1-9]|1[0-2]))-[0-9a-f]{12}[.]bin$/.test(q.url.slice(prefix.length)))await cache.delete(q)
   }
  }catch{}
 }
+
 const pause=()=>new Promise(r=>setTimeout(r,0));
 async function start(){
 const gl=new THREE.WebGLRenderer({antialias:true,alpha:true,precision:'highp',powerPreference:'high-performance'});
 const stillDpi=Math.min(2.75,devicePixelRatio);gl.setPixelRatio(stillDpi);host.appendChild(gl.domElement);
 gl.domElement.addEventListener('webglcontextlost',e=>{
- e.preventDefault();host.appendChild(statusNode);caption.textContent='图形内存已释放，请重新载入。';retryLoad.hidden=false
+ e.preventDefault();lost=true;closeDecoder();host.appendChild(statusNode);document.body.dataset.stream='lost';
+ detailBar.hidden=resumeDetail.hidden=true;smallTitle.textContent=titleText;
+ caption.textContent='图形内存已释放，请重新载入。';retryLoad.hidden=false
 });
 let scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-35,35,50,-50,1,600),ray=new THREE.Raycaster(),pt=new THREE.Vector2(),target=new THREE.Vector3(0,-3.4,-2),yaw=.143,tilt=.073,zoom=1.19,focus=0,dirty=true,height=109,mode='grip',active=null,cloth,base,ids,cut=[],fingers=new Map(),relaxing=0;
 
+await prepare();
+const streamedMeshes=Object.create(null);
 const tiled=Object.create(null);
 const fineFilter=Math.min(4,gl.capabilities.getMaxAnisotropy());
-
-for(const name of ['twill','loops','grain','ribbon']){
- const src=URL.createObjectURL(new Blob([await rawblock(name)],{type:'image/png'}));
- const t=await new THREE.TextureLoader().loadAsync(src);
- URL.revokeObjectURL(src);
- t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;
- t.generateMipmaps=true;t.magFilter=THREE.LinearFilter;t.anisotropy=fineFilter;t.needsUpdate=true;
- gl.initTexture(t);tiled[name]=t;await pause()
+async function tileTexture(bytes){
+ const src=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
+ try{
+  const t=await new THREE.TextureLoader().loadAsync(src);
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;
+  t.generateMipmaps=true;t.magFilter=THREE.LinearFilter;t.anisotropy=fineFilter;t.needsUpdate=true;
+  gl.initTexture(t);return t
+ }finally{URL.revokeObjectURL(src)}
 }
+async function installTile(id){tiled[id]=await tileTexture(await rawblock(id))}
+if(hot)await Promise.all(tileIds.map(installTile));else for(const id of tileIds)await installTile(id);
+
 const channel={skirt:'twill',skin:'grain',knit:'loops',rose:'loops',waist:'ribbon',trim:'ribbon',steel:'ribbon'};
 function withMaps(name,light){return {...light,microMap:{value:tiled[channel[name]||'ribbon']}}}
 
@@ -210,27 +537,27 @@ const depthScene=new THREE.Scene(),keyCam=new THREE.OrthographicCamera(-38,38,38
 keyCam.position.set(-44,87,48);keyCam.lookAt(0,13,-3);keyCam.updateMatrixWorld();
 const keyMatrix=new THREE.Matrix4().multiplyMatrices(keyCam.projectionMatrix,keyCam.matrixWorldInverse);
 const uniforms={tug:{value:new THREE.Vector4(0,0,0,0)},tugAxis:{value:new THREE.Vector3(0,1,0)},anchorNormal:{value:new THREE.Vector3(0,0,1)},occlusion:{value:clothDepth.texture},keyMatrix:{value:keyMatrix},lift:{value:0},look:{value:new THREE.Vector3()}};
-for(let k=0;k<8;k++){
- caption.textContent='正在载入棚拍光影　'+(k+1)+' / 8';
- let t=new THREE.DataTexture(await rawblock('L'+k),1024,1792,THREE.RGBAFormat,THREE.UnsignedByteType);
- t.generateMipmaps=false;t.magFilter=t.minFilter=THREE.LinearFilter;t.flipY=false;t.needsUpdate=true;
- uniforms['studio'+k]={value:t};gl.initTexture(t);t.image.data=null;await pause()
-}
 const inner={...uniforms};
-for(let k=0;k<8;k++){
- caption.textContent='正在载入衣料细节　'+(k+1)+' / 8';
- let t=new THREE.DataTexture(await rawblock('A'+k),1024,1024,THREE.RGBAFormat,THREE.UnsignedByteType);
- t.generateMipmaps=false;t.magFilter=t.minFilter=THREE.LinearFilter;t.flipY=false;t.needsUpdate=true;
- inner['studio'+k]={value:t};gl.initTexture(t);t.image.data=null;await pause()
-}
 const runsY=new THREE.Vector4(99,-99,99,-99);
 const lower={...uniforms,runsY:{value:runsY}};
-for(let k=0;k<8;k++){
- caption.textContent='正在载入袜下光影　'+(k+1)+' / 8';
- let t=new THREE.DataTexture(await rawblock('F'+k),960,1280,THREE.RGBAFormat,THREE.UnsignedByteType);
+const banks={L:uniforms,A:inner,F:lower},fullSizes={L:[1024,1792],A:[1024,1024],F:[960,1280]};
+const lowSizes=Object.fromEntries(delivery.plan.mips.filter(x=>x.op==='atlasMip').map(x=>[x.k,[x.w,x.h]]));
+function lightTexture(bytes,size){
+ const [width,height]=size;
+ if(bytes.length!==width*height*4)throw Error('Light size');
+ const t=new THREE.DataTexture(bytes,width,height,THREE.RGBAFormat,THREE.UnsignedByteType);
  t.generateMipmaps=false;t.magFilter=t.minFilter=THREE.LinearFilter;t.flipY=false;t.needsUpdate=true;
- lower['studio'+k]={value:t};gl.initTexture(t);t.image.data=null;await pause()
+ gl.initTexture(t);t.image.data=null;return t
 }
+for(const k of angles){
+ for(const key of ['L','A','F']){
+  const id=key+k;
+  const t=lightTexture(await rawblock(id),preview?lowSizes[id]:fullSizes[key]);
+  banks[key]['studio'+k]={value:t}
+ }
+ await pause()
+}
+
 const hosiery=[];let core,legs;
 const vs=`
 #ifdef KNIT
@@ -867,7 +1194,7 @@ float weight=smoothstep(.00009,.012,total)*smoothstep(.045,.55,strongest);
 gl_FragColor=vec4(res,fabricAlpha);}`;
 let under,slit,clothPass=true;
 for(const [name,n,tri] of geometrySpec){
- caption.textContent='正在装配高精度网格…';
+ if(name==='waist')continue;
  const raw=(await rawblock(name)).buffer;
  const p=new Float32Array(raw,0,n*3),uv=new Float32Array(raw,12*n,2*n),normals=new Float32Array(raw,20*n,3*n),face=new Uint32Array(raw,32*n,tri*3);
  const g=new THREE.BufferGeometry();
@@ -880,7 +1207,7 @@ for(const [name,n,tri] of geometrySpec){
  let mat=new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:fs,defines:{[name.toUpperCase()]:1},uniforms:withMaps(name,(name==="skin"||name==="swim")?inner:uniforms),side:['skin','knit','trim','rose','steel'].includes(name)?THREE.FrontSide:THREE.DoubleSide});
  let mesh=new THREE.Mesh(g,mat);mesh.name=name;
  // The entire pinned waistband is beyond the maximum camera-up bound.
- if(name==='waist')mesh.visible=false;
+ streamedMeshes[name]=mesh;
  mesh.renderOrder=({waist:-6,steel:-7,skirt:-5,swim:-4,skin:-3,trim:-2,rose:-1,knit:0})[name];scene.add(mesh);
  if(name==='skin'){
    const upperIdx=[],lowerIdx=[];
@@ -940,6 +1267,12 @@ const solePos=core.geometry.getAttribute('position').array;
 // Rasterize contact and graduated penumbrae once from the shoe-free stocking surface.
 // Height controls both the window projection and the size of the penumbra.
 function daylightShadow(){
+ if(!compat){
+  const data=parts.get('penumbra');parts.delete('penumbra');
+  const tex=new THREE.DataTexture(data,576,576,THREE.RGBAFormat);
+  tex.magFilter=THREE.LinearFilter;tex.minFilter=THREE.LinearMipmapLinearFilter;
+  tex.generateMipmaps=true;tex.needsUpdate=true;return tex
+ }
  const n=576, side=96, scale=n/side, count=n*n;
  const layers=Array.from({length:5},()=>new Float32Array(count));
  const work=new Float32Array(count),out=new Uint8Array(count*4);
@@ -1196,7 +1529,7 @@ function indexKnit(mesh){
      x1=Math.max(x1,x);y1=Math.max(y1,y);z1=Math.max(z1,z)
    }
    box.min.set(x0,y0,z0);box.max.set(x1,y1,z1);
-   box.expandByScalar(.0001);
+   box.expandByScalar(.002);
    patches.push(box)
  }
  const localRay=new THREE.Ray(),inverse=new THREE.Matrix4();
@@ -1543,6 +1876,40 @@ function render(now){if(sim)folds(now);if(recoil)updatePull(now);
    gl.render(scene,camera);dirty=false
  }
  requestAnimationFrame(render)}
-G.attributes.position.needsUpdate=true;B.set(base);$('status').remove();requestAnimationFrame(render)
+// The interactive state (cloth, cuts, yarn and camera) stays alive throughout.
+// All vertex indices are stable. The upper and lower skin meshes share attributes.
+async function applyDetail(id,bytes){
+ if(tileIds.includes(id)){
+  const t=await tileTexture(bytes);
+  const old=tiled[id];tiled[id]=t;
+  for(const [name,obj] of Object.entries(streamedMeshes)){
+   if((channel[name]||'ribbon')===id)obj.material.uniforms.microMap.value=t
+  }
+  if(id===channel.skin)legs.material.uniforms.microMap.value=t;
+  old.dispose()
+ }else if(banks[id[0]]){
+  const slot=banks[id[0]]['studio'+id.slice(1)],old=slot.value;
+  slot.value=lightTexture(bytes,fullSizes[id[0]]);old.dispose()
+ }else{
+  const g=streamedMeshes[id].geometry,attrs=g.attributes,n=attrs.position.count;
+  for(const [name,start,dim] of [['position',0,3],['uv',12,2],['normal',20,3]]){
+   const attr=attrs[name];
+   attr.array.set(new Float32Array(bytes.buffer,bytes.byteOffset+start*n,dim*n));
+   attr.needsUpdate=true
+  }
+  if(g.boundingSphere)g.boundingSphere=null;
+  if(id==='skin')legs.geometry.boundingSphere=null
+ }
+ dirty=true;
+ // Allow the input/render loop to run between GPU uploads without stalling a hidden tab.
+ if(document.hidden)await pause();else await new Promise(resolve=>{
+  const t=setTimeout(resolve,90);
+  requestAnimationFrame(()=>{clearTimeout(t);resolve()})
+ })
 }
-start().then(retireReplacedAssets).catch(failed);</script></body></html>
+
+G.attributes.position.needsUpdate=true;B.set(base);
+await new Promise(resolve=>requestAnimationFrame(now=>{render(now);resolve()}));
+if(!lost)sceneStarted(applyDetail)
+}
+start().catch(failed);</script></body></html>
