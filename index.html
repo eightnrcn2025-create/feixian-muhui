@@ -21,7 +21,7 @@ nav button[aria-pressed=true]{color:#fff7ee;background:#352f2a}
 #tear[aria-pressed=true]{background:#893e34}
 aside{text-align:center;font-size:12px;color:#544e49;margin:0 0 13px;letter-spacing:.06em;line-height:18px}
 #status{position:absolute;inset:38% 0 auto;text-align:center}
-@media(orientation:landscape) and (max-height:600px){header{position:absolute;top:0;left:0;max-width:190px;padding:14px;display:block}header button{margin-top:14px}footer{width:125px;position:absolute;bottom:0;right:0}nav{flex-direction:column}nav button{flex:none}aside{display:none}}
+@media(orientation:landscape) and (max-height:600px){header{position:absolute;top:0;left:0;max-width:212px;padding:14px;display:block}header small{white-space:nowrap;letter-spacing:.14em}header button{margin-top:14px}footer{width:125px;position:absolute;bottom:0;right:0}nav{flex-direction:column}nav button{flex:none}aside{display:none}}
 .lens{display:flex;gap:5px;align-items:center}.lens button{padding:0 11px;white-space:nowrap;gap:5px}
 #cuff[aria-pressed=true]{background:#352f2a;color:#fffaf4}
 @media(max-width:368px){header{padding-inline:14px}small{letter-spacing:.10em}.lens button{padding:0 9px}}
@@ -4100,18 +4100,60 @@ const room=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial(
  }`
 }));
 room.frustumCulled=false;room.renderOrder=10;room.raycast=()=>{};scene.add(room);
-// The buckle, cap and waistband all live above the plaid. Bound the lower
-// rim in camera-up coordinates, including the off-axis pan and current tilt.
-function frameWindow(width,rows,zoom,yaw,tilt,T){
- const ratio=width/rows, span=Math.max(117,55.3/ratio)/zoom;
+// Camera-up support from the fitted soles, relative to the (0,0,-2) turntable.
+// A small allowance also covers the yarn shell between the support samples.
+const soleSupport=[
+ [4.440,-56.933,19.837],[-5.599,-56.766,-3.385],[-8.417,-56.909,14.118],
+ [5.475,-56.761,.488],[8.220,-56.826,15.260],[-6.249,-56.918,16.557],
+ [-9.059,-56.860,10.076],[6.664,-56.921,18.371],[-6.662,-56.759,-2.184],
+ [4.130,-56.960,.804],[2.536,-56.903,19.966],[-5.527,-56.955,-2.239],
+ [4.535,-56.767,-.367],[8.158,-56.846,13.017],[-4.603,-56.920,-2.824]
+];
+const farLimit=1.155, homeZoom=1.19, nearLimit=3.85;
+let soleGuide=0,pairGuide=0;
+const footContour=[[3.14,21.33],[-10.05,12.61],[-6.94,-3.53],[9.16,11.83],[5.95,-.45],[8.94,16.29],[-6.15,17.62],[-4.25,-4.88],[5.58,20.32],[-10.05,8.55],[4.39,-1.74],[-7.98,-1.41],[-8.83,14.92],[6.95,1.59]];
+function shotSize(width,rows,z,yaw,tilt){
  const sy=Math.sin(yaw),cy=Math.cos(yaw),st=Math.sin(tilt),ct=Math.cos(tilt);
- const depthOffset=T.x*sy+(T.z+2)*cy;
- // Bounds from this garment (cm), centered at x=0, z=-2.
- const rim=(34.45-T.y)*ct + st*depthOffset - Math.abs(st)*16.15;
- const margin=Math.max(1.1,8*span/rows);
- const top=Math.min(span*.5,rim-margin);
- return {top,bottom:top-span,right:span*ratio*.5,left:-span*ratio*.5};
+ const rim=34.45*ct-Math.abs(st)*16.15;
+ let foot=Infinity;
+ for(const [x,y,d] of soleSupport)foot=Math.min(foot,y*ct-st*(sy*x+cy*d));
+ foot-=.11;
+ const reserve=clamp(28/rows,.039,.052);
+ const fit=Math.min((rim-foot-1.1)/(1-reserve),(rim-foot)/(1-reserve+8/rows));
+ // Keep the original close-up scale. At full length, track the projected
+ // height so rotating or pinching out never exposes an empty third of floor.
+ const blend=smooth((z-homeZoom)/.61);
+ const base=clamp(55.3*rows/width,117,121);
+ let span=(fit*homeZoom*(1-blend)+base*blend)/Math.max(farLimit,z),lo=Infinity,hi=-Infinity;
+ if(pairGuide>0){
+  for(const [x,d] of footContour){
+   const side=x*cy-d*sy;
+   lo=Math.min(lo,side-1.08);hi=Math.max(hi,side+1.08);
+  }
+  span+=pairGuide*Math.max(0,Math.min(fit,(hi-lo)*rows/width)-span);
+ }
+ return {span,fit,foot,rim,ct,st,sy,cy,lo,hi};
 }
+function frameWindow(width,rows,zoom,yaw,tilt,T){
+ const {span,fit,foot,rim,ct,st,sy,cy,lo,hi}=shotSize(width,rows,zoom,yaw,tilt);
+ const u=T.y*ct-st*(T.x*sy+(T.z+2)*cy);
+ const roof=rim-Math.max(1.1,8*span/rows);
+ const bottomLimit=foot-span*.085;
+ let top=clamp(u+span*.5,bottomLimit+span,roof);
+ const right=span*width/(2*rows);
+ let off=0;
+ if(soleGuide>0){
+  const cap=foot+span*(1-clamp(15/rows,.019,.046));
+  top-=soleGuide*Math.max(0,top-cap);
+ }
+ if(pairGuide>0){
+  const horizontal=T.x*cy-(T.z+2)*sy;
+  const safely=2*right>=hi-lo?clamp(horizontal,hi-right,lo+right):(lo+hi)*.5;
+  off=(safely-horizontal)*pairGuide;
+ }
+ return {top:top-u,bottom:top-u-span,right:right+off,left:off-right};
+}
+
 function aim(){
  const width=host.clientWidth, rows=host.clientHeight;
  if(!width||!rows)return;
@@ -4119,7 +4161,14 @@ function aim(){
  height=bounds.top-bounds.bottom;
  roomVars.frame.value.set(bounds.left,bounds.bottom,bounds.right,bounds.top);
  Object.assign(camera,bounds);camera.position.set(Math.sin(yaw)*Math.cos(tilt),Math.sin(tilt),Math.cos(yaw)*Math.cos(tilt)).multiplyScalar(213).add(target);uniforms.look.value.copy(camera.position).sub(target).normalize();camera.lookAt(target);camera.updateProjectionMatrix();camera.updateMatrixWorld();dirty=true}
-function resize(){if(!host.clientWidth||!host.clientHeight)return;gl.setSize(host.clientWidth,host.clientHeight,false);if(focus===2)zoom=bandScale();aim()}
+let lastAspect=0;
+function resize(){
+ const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
+ // Refit the two raised foot edges when a landscape close-up becomes a portrait crop.
+ if(lastAspect>=1&&w<h&&soleGuide>.52){soleGuide=pairGuide=1}
+ lastAspect=w/h;
+ gl.setSize(w,h,false);if(focus===2)zoom=bandScale();aim()
+}
 new ResizeObserver(resize).observe(host);resize();
 const G=cloth.geometry,P=G.attributes.position.array,B=new Float32Array(base.length);
 const width=384,cols=385,h=125;
@@ -4762,36 +4811,68 @@ function pick(e){let r=host.getBoundingClientRect();pt.x=(e.clientX-r.left)/r.wi
  return {kind:mode,gy:hit.point.y,col:t%384,row:Math.floor(t/384),sign:1,peak:0}
 }
 function touch(e){return {x:e.clientX,y:e.clientY}}
-function alignView(){
- const center=(camera.top+camera.bottom)*.5;
- if(center<-.00001)target.y=Math.max(-43,target.y+center/Math.cos(tilt))
+// Store the point under the two fingers in camera-plane coordinates. Always
+// project from that original point, regardless of pointer-event order.
+function anchorAt(point){
+ const r=host.getBoundingClientRect(),m=height/r.height;
+ const sy=Math.sin(yaw),cy=Math.cos(yaw),st=Math.sin(tilt),ct=Math.cos(tilt);
+ const depth=target.x*sy+(target.z+2)*cy;
+ const x=target.x*cy-(target.z+2)*sy+camera.left+(point.x-r.left)*m;
+ const y=target.y*ct-st*depth+camera.top-(point.y-r.top)*m;
+ const d=shotSize(r.width,r.height,zoom,yaw,tilt);
+ const visible=target.y*ct-st*depth+camera.bottom<d.foot+.12;
+ const affinity=visible?smooth(((point.y-r.top)/r.height-.69)/.10)*(1-smooth((y-d.foot-16)/6)):0;
+ return {r:Math.max(4,point.r||1),scale:zoom,x,y,px:point.x,py:point.y,
+  heel:affinity,pair:affinity*(1-smooth(Math.min((Math.abs(x)-3.2)/2.4,(Math.abs((point.x-r.left)/r.width-.5)-.07)/.09))),soleGuide,pairGuide};
 }
+function reframe(a,point,z){
+ const r=host.getBoundingClientRect();if(!r.width||!r.height)return;
+ zoom=clamp(z,farLimit,nearLimit);
+ const pull=smooth((zoom-homeZoom)/.18),inward=zoom>a.scale+1e-6;
+ // A two-finger translation can always leave the automatic foot framing.
+ soleGuide=pull*Math.max(a.soleGuide,inward?a.heel:0)*(1-smooth((Math.abs(point.y-a.py)-10)/38));
+ pairGuide=Math.min(soleGuide,pull*Math.max(a.pairGuide,inward?a.pair:0)*(1-smooth((Math.abs(point.x-a.px)-12)/32)));
+ const {span,fit,foot,rim,ct,sy,cy}=shotSize(r.width,r.height,zoom,yaw,tilt);
+ const m=span/r.height,travel=Math.min(19,Math.max(0,(fit-span)*.48));
+ const horizontal=clamp(a.x-(point.x-r.left-.5*r.width)*m,-travel,travel);
+ const center=a.y+(point.y-r.top-.5*r.height)*m;
+ const lower=foot+span*.415,upper=rim-Math.max(1.1,8*m)-span*.5;
+ const vertical=clamp(center,lower,upper);
+ target.set(horizontal*cy,(upper+(vertical-upper)*pull)/ct,-2-horizontal*sy);
+ if(zoom<=homeZoom)target.set(0,-3.4,-2);
+ focus=zoom>homeZoom+.018?1:0;
+ $('focus').lastChild.textContent=focus?'全景':'近看';
+ $('cuff').setAttribute('aria-pressed','false');
+ aim();
+}
+
 function pinch(){let [a,b]=[...fingers.values()];return {r:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
 function end(){if(active?.kind==='grip')releaseFold();if(active?.kind==='hose'){if(!active.broken)endPull();else tieYarns()}active=null}
 host.onpointerdown=e=>{
  e.preventDefault();host.setPointerCapture(e.pointerId);fingers.set(e.pointerId,touch(e));
- if(fingers.size>1){end();active={kind:'pinch',...pinch()};return}
+ if(fingers.size>1){end();active={kind:'pinch',...anchorAt(pinch())};return}
  if(sim)settle();
  let obj=e.button===0?pick(e):null;
  active={...(obj||{kind:'orbit'}),...touch(e)}
 }
 host.onpointermove=e=>{
  if(!active||!fingers.has(e.pointerId))return;fingers.set(e.pointerId,touch(e));let a=active,m=height/host.clientHeight;
- if(a.kind=='pinch'&&fingers.size>=2){let b=pinch();alignView();zoom=clamp(zoom*b.r/Math.max(4,a.r),.89,3.85);target.y=clamp(target.y+(b.y-a.y)*m,-43,29);let shift=(a.x-b.x)*m;target.x=clamp(target.x+shift*Math.cos(yaw),-18,18);target.z=clamp(target.z-shift*Math.sin(yaw),-19,17);Object.assign(a,b);aim();return}
+ if(a.kind=='pinch'&&fingers.size>=2){const b=pinch();reframe(a,b,a.scale*b.r/a.r);return}
  let x=e.clientX-a.x,y=e.clientY-a.y;
  if(a.kind=='orbit'){yaw-=x*.012;tilt=clamp(tilt+y*.0045,-.155,.32);Object.assign(a,touch(e));aim()}
  else if(a.kind=='grip')slide(a,x*m,-y*m);else if(a.kind=='tear')slash(a,x*m,-y*m);else if(a.kind==='hose')snag(a,x*m,-y*m)
 }
 host.onpointerup=host.onpointercancel=host.onlostpointercapture=e=>{if(fingers.delete(e.pointerId))end()};
 host.oncontextmenu=e=>e.preventDefault();
-host.onwheel=e=>{e.preventDefault();alignView();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.89,3.85);aim()};
+host.onwheel=e=>{e.preventDefault();if(fingers.size||!e.deltaY)return;const d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?host.clientHeight:1);const next=clamp(zoom*Math.exp(-d*.001),farLimit,nearLimit);if(next!==zoom)reframe(anchorAt(e),e,next)};
 function choose(m){end();mode=m;for(let id of ['grip','tear'])$(id).setAttribute('aria-pressed',id===m);
  $('hint').textContent=m==='grip'?'上拖掀裙　·　拖空白旋转　·　双指缩放':'轻拉回弹　·　用力撕开　·　拖空白旋转'}
 $('grip').onclick=()=>choose('grip');$('tear').onclick=()=>choose('tear');
-function bandScale(){return Math.min(3.43,Math.max(117*host.clientWidth/Math.max(1,host.clientHeight),55.3)/35.1)}
-function center(){
+function bandScale(){const w=host.clientWidth,h=host.clientHeight;return clamp(clamp(55.3*h/Math.max(1,w),117,121)*w/Math.max(1,h)/35.1,1.61,3.43)}
+function center(){soleGuide=pairGuide=0;
  if(focus===2){target.set(0,1.2,0);zoom=bandScale()}
- else {target.set(0,focus?(mode==='tear'?-24.8:22.7):-3.4,-2);zoom=focus?1.81:1.19}
+ else {target.set(0,focus?22.7:-3.4,-2);zoom=focus?1.81:homeZoom;
+  if(focus&&mode==='tear'){const d=shotSize(host.clientWidth,host.clientHeight,zoom,yaw,tilt);target.y=(d.foot+.452*d.span)/d.ct}}
  $('focus').lastChild.textContent=focus?'全景':'近看';
  $('cuff').setAttribute('aria-pressed',focus===2?'true':'false');aim()
 }
